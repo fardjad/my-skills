@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "skill-linter"
+version = "0.1.0"
+description = "Quality linter and context-budget analyzer for Agent Skills"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.14.4",
+    "pydantic-ai-slim[openai]>=2.78.0",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+skill-linter = "skill_linter.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/skill_linter"]
+
+[tool.pytest.ini_options]
+testpaths = ["src"]
+python_files = ["*_test.py"]
