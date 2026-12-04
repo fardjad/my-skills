@@ -139,11 +139,11 @@ class SyncEnvTests(unittest.TestCase):
             check=False,
         )
 
-        self.assertNotEqual(0, result.returncode)
+        self.assertEqual(1, result.returncode)
+        self.assertNotIn("Traceback", result.stdout + result.stderr)
         self.assertNotIn("PRIVATE_KEY", result.stdout + result.stderr)
         self.assertNotIn("fixture-value", result.stdout + result.stderr)
         self.assertEqual(original, self.env.read_bytes())
-
         original = b"TOKEN=fixture-value\xff\n"
         self.env.write_bytes(original)
         result = subprocess.run(
@@ -153,11 +153,11 @@ class SyncEnvTests(unittest.TestCase):
             check=False,
         )
 
-        self.assertNotEqual(0, result.returncode)
+        self.assertEqual(1, result.returncode)
+        self.assertNotIn("Traceback", result.stdout + result.stderr)
         self.assertNotIn("fixture-value", result.stdout + result.stderr)
         self.assertNotIn("0xff", result.stdout + result.stderr)
         self.assertEqual(original, self.env.read_bytes())
-
 
 if __name__ == "__main__":
     unittest.main()
