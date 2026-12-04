@@ -2,6 +2,7 @@
 id: llm-deterministic-separation
 default_severity: warn
 description: "LLM: Mechanical/deterministic operations are separated into testable scripts/tools rather than inline prose/shell recipes."
+# Inspired by Uber Engineering, "How Uber Evals 1 Million Agent Skill Invocations a Month" (https://www.uber.com/nl/en/blog/optimizing-ubers-agent-skills/) and Cloudflare's Code Mode (https://blog.cloudflare.com/code-mode/)
 ---
 
 Check whether the skill separates reasoning/decision guidance (prose) from repeated, error-prone mechanical operations (such as multi-endpoint URL building, JSON/text parsing, or data transformations).

@@ -2,6 +2,7 @@
 id: llm-verifiable-steps
 default_severity: warn
 description: "LLM: Procedural workflows break work into clear, ordered steps with observable verification."
+# Inspired by Uber Engineering, "How Uber Evals 1 Million Agent Skill Invocations a Month" (https://www.uber.com/nl/en/blog/optimizing-ubers-agent-skills/)
 ---
 
 Check whether the skill describes a multi-step procedural workflow.

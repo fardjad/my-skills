@@ -1,4 +1,9 @@
-"""Rule: max-lines — Stage-2 SKILL.md body line budget."""
+"""Rule: max-lines — Stage-2 SKILL.md body line budget.
+
+Three-stage progressive-loading budget (<500 lines) from the Agent Skills specification
+(https://agentskills.io/) and Uber Engineering, "How Uber Evals 1 Million Agent Skill
+Invocations a Month" (https://www.uber.com/nl/en/blog/optimizing-ubers-agent-skills/).
+"""
 
 from __future__ import annotations
 

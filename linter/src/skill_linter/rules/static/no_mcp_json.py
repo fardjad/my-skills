@@ -1,4 +1,9 @@
-"""Rule: no-mcp-json — skills must not bundle .mcp.json."""
+"""Rule: no-mcp-json — skills must not bundle .mcp.json.
+
+Inspired by Uber Engineering, "How Uber Evals 1 Million Agent Skill Invocations a Month"
+(https://www.uber.com/nl/en/blog/optimizing-ubers-agent-skills/) and Cloudflare's Code Mode
+(https://blog.cloudflare.com/code-mode/).
+"""
 
 from __future__ import annotations
 

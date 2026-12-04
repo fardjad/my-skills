@@ -1,4 +1,8 @@
-"""Rule: no-local-paths — SKILL.md and text resources avoid author-machine local home paths."""
+"""Rule: no-local-paths — SKILL.md and text resources avoid author-machine local home paths.
+
+Inspired by Uber Engineering, "How Uber Evals 1 Million Agent Skill Invocations a Month"
+(https://www.uber.com/nl/en/blog/optimizing-ubers-agent-skills/).
+"""
 
 from __future__ import annotations
 

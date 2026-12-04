@@ -2,6 +2,7 @@
 id: llm-actionable-recovery
 default_severity: warn
 description: "LLM: Skills interacting with external tools/APIs document concrete failure modes and fixes (no vague 'try again')."
+# Inspired by Uber Engineering, "How Uber Evals 1 Million Agent Skill Invocations a Month" (https://www.uber.com/nl/en/blog/optimizing-ubers-agent-skills/)
 ---
 
 Check whether the skill invokes external tools, services, CLIs, or network endpoints.

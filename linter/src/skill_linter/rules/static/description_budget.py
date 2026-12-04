@@ -1,4 +1,9 @@
-"""Rule: description-budget — Stage-1 always-loaded metadata stays within token budget."""
+"""Rule: description-budget — Stage-1 always-loaded metadata stays within token budget.
+
+Three-stage progressive-loading budget (~100 tokens always loaded) from the Agent Skills
+specification (https://agentskills.io/) and Uber Engineering, "How Uber Evals 1 Million
+Agent Skill Invocations a Month" (https://www.uber.com/nl/en/blog/optimizing-ubers-agent-skills/).
+"""
 
 from __future__ import annotations
 
