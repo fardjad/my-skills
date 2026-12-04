@@ -30,3 +30,11 @@ test:
 
 # Run unit tests and fail-fast skill linting (read-only)
 check path="skills": test (lint-fail-fast path)
+
+# Install skill-linter globally in editable mode via uv (~/.local/bin/skill-linter)
+install:
+    uv tool install --editable ./linter --force
+
+# Uninstall the globally installed skill-linter CLI from uv
+uninstall:
+    uv tool uninstall skill-linter

@@ -64,6 +64,7 @@ def test_check_runs_llm_by_default_and_errors_cleanly_without_api_key(
 ) -> None:
     monkeypatch.delenv("SKILL_LINTER_DISABLE_LLM", raising=False)
     monkeypatch.delenv("LLM_API_KEY", raising=False)
+    monkeypatch.setattr("skill_linter.cli.load_cli_dotenv", lambda *_args, **_kwargs: None)
     _write_skill(tmp_path, "good-skill", "Use when checking missing API key error handling.")
 
     code = main(["check", str(tmp_path)])

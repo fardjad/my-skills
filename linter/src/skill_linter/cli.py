@@ -10,6 +10,7 @@ import sys
 from typing import Sequence
 
 from skill_linter.config import CheckConfig
+from skill_linter.dotenv_loader import load_cli_dotenv
 from skill_linter.formatters import (
     format_report_github,
     format_report_json,
@@ -126,6 +127,7 @@ def _cmd_check(args: argparse.Namespace) -> int:
     if not args.path.exists():
         print(f"error: path not found: {args.path}", file=sys.stderr)
         return 2
+    load_cli_dotenv(args.path)
     config_path = args.config or CheckConfig.discover(args.path)
     config = CheckConfig.load(config_path) if config_path else CheckConfig()
     config = _resolve_llm_config(config, args)

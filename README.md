@@ -38,3 +38,6 @@ Use adopt-skill to adopt safe-dotenv and git-commit-hygiene from https://github.
 
 Review the proposed changes and the resulting skills before using them.
 
+## Skill linter CLI
+
+`skill-linter` validates Agent Skills with static rules, optional LLM semantic rules, and 3-stage context-budget stats. See [linter/README.md](linter/README.md) for installation, `.env` precedence, and usage.
