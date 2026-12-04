@@ -3,6 +3,8 @@ name: diataxis-documentation
 description: Write and maintain accurate Diátaxis documentation for users and maintainers. Use for documentation changes or changes that affect documented behavior.
 ---
 
+<!-- skill-linter-disable: unused-resources -- references/AWESOME-COPILOT-LICENSE and references/UNSLOP-LICENSE are bundled attribution license files -->
+
 # Diátaxis documentation
 
 When a change affects documented behavior, update the relevant existing documentation in the same change. Write clearly and accurately for the reader's goal, using consistent terminology and style. Verify technical details and examples.
@@ -18,10 +20,11 @@ Choose the document type for the reader's goal:
 
 ## Locations
 
-Keep separate audience trees: `docs/maintainers/` for project and repository maintainers, and `docs/user/` for users. Within each, place content under `tutorials/`, `how-to/`, `reference/`, or `explanation/`. Create directories when they have content.
+Follow the repository's existing documentation layout if one is established. Otherwise, default to separate audience trees: `docs/maintainers/` for project and repository maintainers, and `docs/user/` for users. Within each, place content under `tutorials/`, `how-to/`, `reference/`, or `explanation/`. Create directories when they have content.
 
 ## Workflow
 
+<!-- skill-linter-disable-next-line: llm-prescriptive-opinions -- intentionally applies bundled unslop voice guidance -->
 Apply the bundled [Unslop guidance](references/unslop.md) when writing or editing prose. Reuse it if it is already in the current context and unchanged; otherwise load it.
 
 For routine updates to existing documentation and small inline changes, write directly without a new outline or approval.
