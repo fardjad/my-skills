@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+
+  &[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  &[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  --bg-page: light-dark(#f8f8f8, #121212);
+  --bg-surface: light-dark(#ffffff, #1a1a1a);
+  --bg-subtle: light-dark(#f1f1f1, #232323);
+  --bg-hover: light-dark(#e3e3e3, #2f2f2f);
+  --bg-inverted: light-dark(#171717, #f1f1f1);
+
+  --text-default: light-dark(#171717, #ffffff);
+  --text-support: light-dark(#5e5e5e, #bababa);
+  --text-muted: light-dark(#757575, #919191);
+  --text-inverted: light-dark(#ffffff, #121212);
+
+  --border-default: light-dark(#d6d6d6, #3b3b3b);
+  --border-subtle: light-dark(#e3e3e3, #2f2f2f);
+
+  --accent-bg: light-dark(#16a8d9, #2db1dd);
+  --accent-subtle: light-dark(#e8f6fb, #073241);
+  --accent-text: light-dark(#0d6582, #73cbe8);
+
+  --warn-subtle: light-dark(#fff9e5, #322600);
+  --warn-border: light-dark(#e3ac00, #977300);
+  --warn-text: light-dark(#654c00, #fdd24d);
+
+  --positive-subtle: light-dark(#e5f6eb, #003011);
+  --positive-text: light-dark(#00812d, #4dbd74);
+
+  --danger-subtle: light-dark(#fce5e6, #440003);
+  --danger-text: light-dark(#b60008, #f18084);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--bg-page);
+    color: var(--text-default);
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  /* Flat, sharp-corner editorial design system */
+  *,
+  *::before,
+  *::after {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+}
+
+.at-page {
+  background-color: var(--bg-page);
+  color: var(--text-default);
+}
+
+.at-surface {
+  background-color: var(--bg-surface);
+  border-color: var(--border-default);
+  color: var(--text-default);
+}
+
+.at-subtle {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-subtle);
+  color: var(--text-default);
+}
+
+.at-border {
+  border-color: var(--border-default);
+}
+
+.at-border-subtle {
+  border-color: var(--border-subtle);
+}
+
+.at-text-support {
+  color: var(--text-support);
+}
+
+.at-text-muted {
+  color: var(--text-muted);
+}
+
+.at-btn-primary {
+  background-color: var(--bg-inverted);
+  color: var(--text-inverted);
+}
+
+.at-btn-primary:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+.at-btn-secondary {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  color: var(--text-default);
+}
+
+.at-btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-subtle);
+}
+
+.at-input {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  color: var(--text-default);
+}
+
+.at-input::placeholder {
+  color: var(--text-muted);
+}
+
+.at-input:focus {
+  border-color: var(--accent-bg);
+  outline: none;
+}
+
+/* Syntax highlighting tokens (light-dark aware) */
+.hljs {
+  color: var(--text-default);
+  background: transparent;
+}
+.hljs-comment,
+.hljs-quote {
+  color: light-dark(#64748b, #8b949e);
+  font-style: italic;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-subst {
+  color: light-dark(#9333ea, #ff7b72);
+  font-weight: 500;
+}
+.hljs-type,
+.hljs-title.class_,
+.hljs-built_in,
+.hljs-class .hljs-title {
+  color: light-dark(#0369a1, #ffa657);
+}
+.hljs-title,
+.hljs-title.function_,
+.hljs-section {
+  color: light-dark(#1d4ed8, #d2a8ff);
+}
+.hljs-string,
+.hljs-doctag,
+.hljs-regexp {
+  color: light-dark(#047857, #a5d6ff);
+}
+.hljs-number,
+.hljs-literal,
+.hljs-variable.constant_ {
+  color: light-dark(#b45309, #79c0ff);
+}
+.hljs-attr,
+.hljs-attribute,
+.hljs-property,
+.hljs-variable {
+  color: light-dark(#0f766e, #79c0ff);
+}
+.hljs-punctuation,
+.hljs-operator {
+  color: light-dark(#475569, #c9d1d9);
+}
+
+mark.at-comment-mark {
+  background-color: var(--warn-subtle);
+  color: inherit;
+  border-bottom: 2px solid var(--warn-border);
+  padding: 0 1px;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+mark.at-comment-mark:hover,
+mark.at-comment-mark.at-comment-mark-active {
+  background-color: var(--accent-subtle);
+  border-bottom: 2px solid var(--accent-bg);
+  outline: 1px solid var(--accent-bg);
+}
