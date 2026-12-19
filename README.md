@@ -21,6 +21,7 @@ Repository license: [MIT](LICENSE).
 | [git-commit-hygiene](skills/git-commit-hygiene/SKILL.md) | Create focused commits and keep unpublished history clean. | No Conventional Commit prefixes. | [MIT](skills/git-commit-hygiene/LICENSE) |
 | [justfile-conventions](skills/justfile-conventions/SKILL.md) | Write consistent justfiles. | Uses lowercase `justfile` and supports native dotenv loading. | [MIT](skills/justfile-conventions/LICENSE) |
 | [test-hygiene](skills/test-hygiene/SKILL.md) | Write and maintain focused, readable tests. | Covers test levels, test doubles, and pruning. | [MIT](skills/test-hygiene/LICENSE) |
+| [software-atelier](skills/software-atelier/SKILL.md) | Interactive HTML workspace (Atelier) and signaling CLI for discovery, domain modeling, architecture design, executable plans, and build reports. | Self-contained Bun/TypeScript app with self-dev mode and vendored references. | [MIT](skills/software-atelier/LICENSE); includes adapted references ([third-party licenses](skills/software-atelier/THIRD_PARTY_LICENSES.md)) |
 
 ## Adopt skills
 

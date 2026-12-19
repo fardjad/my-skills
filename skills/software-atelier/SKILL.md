@@ -49,7 +49,7 @@ bun run dev:self
 bun run src/cli.ts listen --target self-dev --once
 ```
 
-Click **Inspect UI** in the header, select any UI component, describe the change, and signal. When the agent edits `src/infrastructure/web/client/`, the server automatically rebuilds and live-reloads the browser.
+Click **Inspect UI** in the header, select any UI component, describe the change, and signal. When the agent edits `src/infrastructure/web/client/`, the server automatically rebuilds the bundle via `scripts/build-client.ts` (`bun run build:client`) and live-reloads the browser.
 
 ## Bundled References
 
