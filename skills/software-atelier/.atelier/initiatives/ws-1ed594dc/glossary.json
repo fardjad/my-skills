@@ -1,0 +1,128 @@
+[
+  {
+    "id": "term-077af38f",
+    "area": "Planning Domain",
+    "term": "Playbook",
+    "definition": "A reusable container of Phases (each with a front page and measurable completion criteria), Document Templates, and Plan Compiler rules used to instantiate Initiatives.",
+    "aliases": [],
+    "invariants": [],
+    "updatedAt": "2026-12-19T18:56:07.425Z"
+  },
+  {
+    "id": "term-9a7bdf6c",
+    "area": "Planning Domain",
+    "term": "Initiative",
+    "definition": "An isolated software planning and delivery effort instantiated from a Playbook, owning its own documents, sources, decisions, glossary, diagrams, comments, plan, and build report.",
+    "aliases": [],
+    "invariants": [],
+    "updatedAt": "2026-12-19T18:56:07.464Z"
+  },
+  {
+    "id": "term-f9887f54",
+    "area": "Planning Domain",
+    "term": "Document Template",
+    "definition": "Declarative specification keyed by frontmatter `type` defining a document's guidance banner, starter Markdown, embedded interactive blocks, quick agent signal actions, and capabilities.",
+    "aliases": [],
+    "invariants": [],
+    "updatedAt": "2026-12-19T18:56:07.506Z"
+  },
+  {
+    "id": "term-8cb27d40",
+    "area": "Planning Domain",
+    "term": "Phase Completion Criterion",
+    "definition": "A deterministic rule defined on a Playbook Phase (e.g., doc-type-progressed, no-stale-decisions, has-plan-checks) evaluated live and displayed on the Phase Front Page.",
+    "aliases": [],
+    "invariants": [],
+    "updatedAt": "2026-12-19T18:56:07.562Z"
+  },
+  {
+    "id": "term-546ff26c",
+    "area": "Decision & Review",
+    "term": "One-Way Door",
+    "definition": "A hard-to-reverse decision (schemas, external APIs, security boundaries, core invariants) requiring deliberate human verdict before plan compilation.",
+    "aliases": [],
+    "invariants": [],
+    "updatedAt": "2026-12-19T18:56:07.601Z"
+  },
+  {
+    "id": "term-07e51ddf",
+    "area": "Decision & Review",
+    "term": "Decision Staleness",
+    "definition": "Automatic `stale` status propagated transitively to downstream decisions whenever an upstream decision listed in `dependsOn` changes its verdict.",
+    "aliases": [],
+    "invariants": [],
+    "updatedAt": "2026-12-19T18:56:07.639Z"
+  },
+  {
+    "id": "term-af4bff22",
+    "area": "Decision & Review",
+    "term": "Grilling Frontier",
+    "definition": "The set of design-tree questions whose prerequisites are settled, investigated systematically (fact-finding first, human decisions second) until no unexamined assumptions remain.",
+    "aliases": [],
+    "invariants": [],
+    "updatedAt": "2026-12-19T18:56:07.678Z"
+  },
+  {
+    "id": "term-50251a12",
+    "area": "Signaling & Runtime",
+    "term": "Signal",
+    "definition": "A receiver-agnostic structured trigger (single or batched) emitted by the web UI to either the `workspace` or `self-dev` queue and acknowledged via `atelier ack`.",
+    "aliases": [],
+    "invariants": [],
+    "updatedAt": "2026-12-19T18:56:07.722Z"
+  },
+  {
+    "id": "term-0025da73",
+    "area": "Signaling & Runtime",
+    "term": "Self-Dev Mode",
+    "definition": "Mode enabled via `--self-dev` that adds live DOM element inspection, UI state freeze (`⌘⇧F`), isolated `self-dev` comment queue, and automatic client/server hot reload.",
+    "aliases": [],
+    "invariants": [],
+    "updatedAt": "2026-12-19T18:56:07.772Z"
+  },
+  {
+    "id": "term-96d31e39",
+    "area": "Delivery & Feedback",
+    "term": "Fix the Machinery",
+    "definition": "Post-build feedback discipline: when implementation drifts or fails, encode a permanent constraint, glossary clarification, or executable fitness function rather than only patching the output.",
+    "aliases": [],
+    "invariants": [],
+    "updatedAt": "2026-12-19T18:56:07.812Z"
+  },
+  {
+    "id": "term-3368a8c5",
+    "area": "Dependencies & Drift",
+    "term": "Artifact Drift",
+    "definition": "A deterministic state detected by comparing an artifact's reconciled upstream content hashes against current live hashes (or manual status: stale). Surfaces stale badges and one-click agent reconciliation.",
+    "aliases": [],
+    "invariants": [],
+    "updatedAt": "2026-12-19T22:47:33.619Z"
+  },
+  {
+    "id": "term-bf518d3d",
+    "area": "Report & Telemetry",
+    "term": "Atelier Impact",
+    "definition": "Per-initiative effectiveness scorecard (separate from Playbook templates) combining live workflow telemetry (one-way doors settled, upstream critique share, signal pickup latency, cross-phase doc sync) with recorded post-build outcomes.",
+    "aliases": [],
+    "invariants": [],
+    "updatedAt": "2026-12-19T23:02:42.478Z"
+  },
+  {
+    "id": "term-f5c941b5",
+    "area": "Report & Verification",
+    "term": "Hypothesis Dashboard",
+    "definition": "A dedicated report view tracking an initiative's own hypothesis measures alongside explicit data sources and extraction tools, so an agent verifies outcomes against real evidence rather than guessing.",
+    "aliases": [],
+    "invariants": [],
+    "updatedAt": "2026-12-19T23:02:42.547Z"
+  },
+  {
+    "id": "term-cbb953d7",
+    "area": "Persistence",
+    "term": "Runtime Queue Isolation",
+    "definition": "Storage boundary that keeps ephemeral, machine-local runtime queues (pending agent signals and unread inbox notifications) gitignored and separate from shareable planning artifacts.",
+    "aliases": [],
+    "invariants": [],
+    "updatedAt": "2026-12-19T23:02:42.600Z"
+  }
+]

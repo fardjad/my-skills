@@ -1,0 +1,371 @@
+[
+  {
+    "id": "diag-context",
+    "phase": "model",
+    "title": "Software Atelier — Hexagonal Architecture & Signal Loop",
+    "description": "Click any region, node, or edge to attach a targeted comment. Shows inward-only dependencies and the receiver-agnostic signal loop.",
+    "kind": "svg-declarative",
+    "svgSpec": {
+      "viewBox": {
+        "width": 960,
+        "height": 550
+      },
+      "regions": [
+        {
+          "id": "reg-ui",
+          "label": "Interactive Web Client (React)",
+          "x": 20,
+          "y": 20,
+          "width": 240,
+          "height": 495,
+          "tone": "neutral"
+        },
+        {
+          "id": "reg-core",
+          "label": "Hexagonal Core (Application -> Model)",
+          "x": 325,
+          "y": 20,
+          "width": 300,
+          "height": 495,
+          "tone": "accent"
+        },
+        {
+          "id": "reg-adapters",
+          "label": "Outbound Adapters & Receivers",
+          "x": 690,
+          "y": 20,
+          "width": 250,
+          "height": 495,
+          "tone": "warning"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-tree",
+          "label": "Initiatives & Phase Tree",
+          "subtitle": "Front pages + criteria",
+          "x": 45,
+          "y": 70,
+          "width": 190,
+          "height": 64,
+          "tone": "neutral"
+        },
+        {
+          "id": "node-doc-ui",
+          "label": "Template Document View",
+          "subtitle": "Markdown + blocks + SVG",
+          "x": 45,
+          "y": 202,
+          "width": 190,
+          "height": 64,
+          "tone": "accent"
+        },
+        {
+          "id": "node-comment-ui",
+          "label": "Comments & Area Capture",
+          "subtitle": "⌘⇧A freeze + Self-Dev",
+          "x": 45,
+          "y": 334,
+          "width": 190,
+          "height": 64,
+          "tone": "warning"
+        },
+        {
+          "id": "node-hono",
+          "label": "Hono HTTP + SSE Server",
+          "subtitle": "/api/* & live /api/events",
+          "x": 350,
+          "y": 70,
+          "width": 250,
+          "height": 64,
+          "tone": "neutral"
+        },
+        {
+          "id": "node-service",
+          "label": "AtelierService (Use Cases)",
+          "subtitle": "WorkspaceRepository + EventBus",
+          "x": 350,
+          "y": 202,
+          "width": 250,
+          "height": 64,
+          "tone": "accent"
+        },
+        {
+          "id": "node-model",
+          "label": "Pure Domain Model",
+          "subtitle": "Playbook, Initiative, Staleness",
+          "x": 350,
+          "y": 334,
+          "width": 250,
+          "height": 64,
+          "tone": "success"
+        },
+        {
+          "id": "node-fs",
+          "label": "Filesystem Adapter",
+          "subtitle": ".atelier/initiatives + YAML",
+          "x": 715,
+          "y": 70,
+          "width": 200,
+          "height": 64,
+          "tone": "success"
+        },
+        {
+          "id": "node-cli",
+          "label": "CLI Signal Listener",
+          "subtitle": "atelier listen / ack",
+          "x": 715,
+          "y": 202,
+          "width": 200,
+          "height": 64,
+          "tone": "warning"
+        },
+        {
+          "id": "node-future",
+          "label": "Future DB / MCP Adapters",
+          "subtitle": "Swappable behind ports/",
+          "x": 715,
+          "y": 334,
+          "width": 200,
+          "height": 64,
+          "tone": "neutral"
+        },
+        {
+          "id": "node-playbooks",
+          "label": "Built-in Playbooks",
+          "subtitle": "Hyperagentic Playbook & Templates",
+          "x": 715,
+          "y": 452,
+          "width": 200,
+          "height": 64,
+          "tone": "accent"
+        }
+      ],
+      "edges": [
+        {
+          "id": "edge-ui-api",
+          "from": "node-doc-ui",
+          "to": "node-hono",
+          "label": "REST + SSE"
+        },
+        {
+          "id": "edge-cmt-api",
+          "from": "node-comment-ui",
+          "to": "node-hono",
+          "label": "signals"
+        },
+        {
+          "id": "edge-hono-svc",
+          "from": "node-hono",
+          "to": "node-service",
+          "label": "invokes"
+        },
+        {
+          "id": "edge-svc-model",
+          "from": "node-service",
+          "to": "node-model",
+          "label": "enforces"
+        },
+        {
+          "id": "edge-svc-fs",
+          "from": "node-service",
+          "to": "node-fs",
+          "label": "Repository port"
+        },
+        {
+          "id": "edge-svc-cli",
+          "from": "node-service",
+          "to": "node-cli",
+          "label": "signals.json"
+        },
+        {
+          "id": "edge-future-port",
+          "from": "node-future",
+          "to": "node-service",
+          "label": "implements ports",
+          "dashed": true
+        },
+        {
+          "id": "edge-playbooks-app",
+          "from": "node-playbooks",
+          "to": "node-service",
+          "label": "injected into"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-19T23:01:04.647Z"
+  },
+  {
+    "id": "diag-domain-model",
+    "phase": "model",
+    "title": "Domain Aggregate Map — Playbook, Initiative & Signal Flow",
+    "description": "How Playbooks instantiate Initiatives, how Templates shape Documents, and how Comments flush into isolated Signals.",
+    "kind": "svg-declarative",
+    "svgSpec": {
+      "viewBox": {
+        "width": 960,
+        "height": 460
+      },
+      "regions": [
+        {
+          "id": "reg-playbook",
+          "label": "Playbook Definition (.atelier/playbooks)",
+          "x": 20,
+          "y": 20,
+          "width": 260,
+          "height": 415,
+          "tone": "accent"
+        },
+        {
+          "id": "reg-initiative",
+          "label": "Initiative Instance (.atelier/initiatives/<id>)",
+          "x": 345,
+          "y": 20,
+          "width": 595,
+          "height": 415,
+          "tone": "success"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "dom-playbook",
+          "label": "Playbook",
+          "subtitle": "Phases + PlanCompilerSpec",
+          "x": 45,
+          "y": 68,
+          "width": 210,
+          "height": 64,
+          "tone": "accent"
+        },
+        {
+          "id": "dom-template",
+          "label": "DocumentTemplate",
+          "subtitle": "blocks, actions, capabilities",
+          "x": 45,
+          "y": 200,
+          "width": 210,
+          "height": 64,
+          "tone": "accent"
+        },
+        {
+          "id": "dom-criteria",
+          "label": "CompletionCriterion",
+          "subtitle": "live met/total evaluator",
+          "x": 45,
+          "y": 332,
+          "width": 210,
+          "height": 64,
+          "tone": "neutral"
+        },
+        {
+          "id": "dom-init",
+          "label": "Initiative (Config)",
+          "subtitle": "playbookId + enabledPhases",
+          "x": 375,
+          "y": 68,
+          "width": 210,
+          "height": 64,
+          "tone": "success"
+        },
+        {
+          "id": "dom-page",
+          "label": "PageDocument (*.md)",
+          "subtitle": "frontmatter type/phase/status",
+          "x": 375,
+          "y": 200,
+          "width": 210,
+          "height": 64,
+          "tone": "success"
+        },
+        {
+          "id": "dom-ledgers",
+          "label": "Structured Ledgers",
+          "subtitle": "Decisions, Glossary, Diagrams",
+          "x": 375,
+          "y": 332,
+          "width": 210,
+          "height": 64,
+          "tone": "neutral"
+        },
+        {
+          "id": "dom-comment",
+          "label": "Comment (w/ Context)",
+          "subtitle": "queued -> sent -> resolved",
+          "x": 700,
+          "y": 68,
+          "width": 210,
+          "height": 64,
+          "tone": "warning"
+        },
+        {
+          "id": "dom-signal",
+          "label": "Signal (single / batch)",
+          "subtitle": "workspace | self-dev target",
+          "x": 700,
+          "y": 200,
+          "width": 210,
+          "height": 64,
+          "tone": "warning"
+        },
+        {
+          "id": "dom-plan",
+          "label": "ExecutablePlan + Report",
+          "subtitle": "constraints, checks, machinery",
+          "x": 700,
+          "y": 332,
+          "width": 210,
+          "height": 64,
+          "tone": "success"
+        }
+      ],
+      "edges": [
+        {
+          "id": "de-1",
+          "from": "dom-playbook",
+          "to": "dom-init",
+          "label": "instantiates"
+        },
+        {
+          "id": "de-2",
+          "from": "dom-template",
+          "to": "dom-page",
+          "label": "shapes"
+        },
+        {
+          "id": "de-3",
+          "from": "dom-init",
+          "to": "dom-page",
+          "label": "owns 0..N"
+        },
+        {
+          "id": "de-4",
+          "from": "dom-page",
+          "to": "dom-comment",
+          "label": "annotated by"
+        },
+        {
+          "id": "de-5",
+          "from": "dom-comment",
+          "to": "dom-signal",
+          "label": "flushes to"
+        },
+        {
+          "id": "de-6",
+          "from": "dom-ledgers",
+          "to": "dom-plan",
+          "label": "compiles into"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-19T20:49:14.751Z"
+  },
+  {
+    "id": "diag-signal-sequence",
+    "phase": "model",
+    "title": "Async Human <-> Agent Collaboration Loop (Mermaid)",
+    "description": "End-to-end listen -> signal -> agent edit -> live SSE refresh / HMR cycle for both Workspace and Self-Dev modes.",
+    "kind": "mermaid",
+    "mermaidSource": "sequenceDiagram\n  participant H as Human (Atelier UI)\n  participant S as Hono Server + Repo\n  participant A as Agent (atelier listen)\n  H->>S: Edit doc / queue comments / draw ⌘⇧A region\n  H->>S: Flush Batch Signal (workspace or self-dev)\n  S-->>A: Emit pending Signal JSON line\n  A->>S: Update docs/decisions/diagrams (or UI code in Self-Dev)\n  A->>S: atelier ack <signal-id> --summary \"...\"\n  S-->>H: Auto-resolve comments + SSE live refresh / HMR",
+    "updatedAt": "2026-12-19T18:56:23.311Z"
+  }
+]

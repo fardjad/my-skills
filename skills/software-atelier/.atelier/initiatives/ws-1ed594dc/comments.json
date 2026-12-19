@@ -1,0 +1,1075 @@
+[
+  {
+    "id": "cmt-7da24b0a",
+    "phase": "discover",
+    "target": {
+      "kind": "ui-element",
+      "id": "[data-atelier-component=\"page-card\"]",
+      "label": "page-card",
+      "selector": "[data-atelier-component=\"page-card\"]"
+    },
+    "author": "human",
+    "body": "Not all elements of the markdown is shown correctly. for example back ticks and bold and italic text and such. make sure to use a proper markdown viewer for these",
+    "status": "resolved",
+    "context": {
+      "phase": "discover",
+      "architectureLens": "ports-and-adapters",
+      "selfDev": true,
+      "uiFrozen": true,
+      "urlPath": "/",
+      "targetExcerpt": "template: Problem Brief (problem-brief)customphase: discoverstatus: seedstatus: draftstatus: reviewstatus: approvedstatus: staleProblem Brie",
+      "viewport": {
+        "width": 1672,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T19:03:41.990Z",
+    "updatedAt": "2026-12-19T19:04:33.742Z",
+    "signalId": "sig-3eccd069",
+    "resolutionNote": "Replaced ad-hoc Markdown rendering with react-markdown + remark-gfm (MarkdownViewer.tsx) supporting inline backticks, fenced code blocks, bold, italic, strikethrough, links, blockquotes, lists, task lists, and full GFM tables while keeping per-section anchors and comment buttons.",
+    "resolvedAt": "2026-12-19T19:04:33.742Z"
+  },
+  {
+    "id": "cmt-cb1da3bd",
+    "phase": "discover",
+    "target": {
+      "kind": "ui-element",
+      "id": "[data-atelier-component=\"header\"] > div > div:nth-of-type(1) > div:nth-of-type(2) > p",
+      "label": "Hyperagentic Software Playbook · Build a self-co",
+      "selector": "[data-atelier-component=\"header\"] > div > div:nth-of-type(1) > div:nth-of-type(2) > p"
+    },
+    "author": "human",
+    "body": "This is too much and is making the UI cluttered.",
+    "status": "resolved",
+    "context": {
+      "phase": "discover",
+      "architectureLens": "ports-and-adapters",
+      "selfDev": true,
+      "uiFrozen": true,
+      "urlPath": "/",
+      "targetExcerpt": "Hyperagentic Software Playbook · Build a self-contained Agent Skill with a Playbook-driven collaborative document workspace, visual diagrams",
+      "viewport": {
+        "width": 1672,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T19:12:28.812Z",
+    "updatedAt": "2026-12-19T19:12:51.671Z",
+    "signalId": "sig-33ad319c",
+    "resolutionNote": "Removed the long Playbook + Goal subtitle line from the top header bar so the header stays compact and uncluttered (the full goal and playbook details remain on the Initiative Front Page).",
+    "resolvedAt": "2026-12-19T19:12:51.671Z"
+  },
+  {
+    "id": "cmt-93f48223",
+    "phase": "discover",
+    "target": {
+      "kind": "text-selection",
+      "id": "sel-mxut0eu1",
+      "label": "\"Codebase Reality & Hard Constraints Comment sect…\" (Problem Brief & Codebase Reality)",
+      "selector": "#page-01-problem-brief",
+      "textSelection": {
+        "quote": "Codebase Reality & Hard Constraints Comment section Stack: Bun all the way (runtime, bundler, dev server, bun test), modern TypeScript, React + Tailwind CSS v4, Zod, Biome + dprint. Look & Feel: Flat, sharp-corner design (border-radius: 0, zero drop shadows) with light-dark() semantic tokens and System / Light / Dark themes. Architecture: Strict hexagonal Ports & Adapters (src",
+        "containerComponent": "page-card",
+        "heading": "Problem Brief & Codebase Reality",
+        "pageSlug": "01-problem-brief"
+      }
+    },
+    "author": "human",
+    "body": "This is not the problem. This is the solution",
+    "status": "resolved",
+    "context": {
+      "phase": "discover",
+      "architectureLens": "ports-and-adapters",
+      "selfDev": false,
+      "uiFrozen": false,
+      "urlPath": "/",
+      "targetExcerpt": "Codebase Reality & Hard Constraints Comment section Stack: Bun all the way (runtime, bundler, dev server, bun test), modern TypeScript, React + Tailwind CSS v4, Zod, Biome + dprint. Look & Feel: Flat, sharp-corner design (border-radius: 0, zero drop shadows) with light-dark() semantic tokens and System / Light / Dark themes. Architecture: Strict hexagonal Ports & Adapters (src",
+      "viewport": {
+        "width": 1672,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T19:22:20.575Z",
+    "updatedAt": "2026-12-19T19:23:50.794Z",
+    "signalId": "sig-1e376a6a",
+    "resolutionNote": "Reframed 01-problem-brief to focus strictly on the problem, failure modes, and external environment constraints (removed stack, design-system, hexagonal architecture, and CLI implementation choices) and consolidated those solution choices into 02-hypotheses-and-measures.",
+    "resolvedAt": "2026-12-19T19:23:50.794Z"
+  },
+  {
+    "id": "cmt-b237bd28",
+    "phase": "discover",
+    "target": {
+      "kind": "text-selection",
+      "id": "sel-mxut32fs",
+      "label": "\"Skill maintainers: Iterating on an interactive p…\" (Who Is Affected & Current Failure Modes)",
+      "selector": "#page-01-problem-brief",
+      "textSelection": {
+        "quote": "Skill maintainers: Iterating on an interactive planning tool itself suffers from the same slow, text-only feedback loop unless the tool can also be refined through direct visual feedback.",
+        "containerComponent": "markdown-viewer",
+        "heading": "Who Is Affected & Current Failure Modes",
+        "pageSlug": "01-problem-brief"
+      }
+    },
+    "author": "human",
+    "body": "There's nothing special about skill maintainers",
+    "status": "resolved",
+    "context": {
+      "phase": "discover",
+      "architectureLens": "ports-and-adapters",
+      "selfDev": false,
+      "uiFrozen": false,
+      "urlPath": "/",
+      "targetExcerpt": "Skill maintainers: Iterating on an interactive planning tool itself suffers from the same slow, text-only feedback loop unless the tool can also be refined through direct visual feedback.",
+      "viewport": {
+        "width": 1672,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T19:24:24.476Z",
+    "updatedAt": "2026-12-19T19:24:36.168Z",
+    "signalId": "sig-c5672e0c",
+    "resolutionNote": "Removed the artificial 'Skill maintainers' bullet from Who Is Affected & Current Failure Modes in 01-problem-brief.",
+    "resolvedAt": "2026-12-19T19:24:36.168Z"
+  },
+  {
+    "id": "cmt-f0964aad",
+    "phase": "discover",
+    "target": {
+      "kind": "text-selection",
+      "id": "sel-mxut3w9e",
+      "label": "\"Environment Reality & External Constraints Comme…\" (Problem Brief & Codebase Reality)",
+      "selector": "#page-01-problem-brief",
+      "textSelection": {
+        "quote": "Environment Reality & External Constraints Comment section Skill packaging: Must live as a self-contained Agent Skill under skills/software-atelier/ in the my-skills repository, following repo conventions (SKILL.md entrypoint, explicit MIT attribution for adapted third-party guides). Harness independence: Must work across different agent harnesses (OMP, Claude Desktop, Claude Code, future MCP or t",
+        "containerComponent": "page-card",
+        "heading": "Problem Brief & Codebase Reality",
+        "pageSlug": "01-problem-brief"
+      }
+    },
+    "author": "human",
+    "body": "anything that doesn't say much about the problem and is about making decisions should part of the solution direction",
+    "status": "resolved",
+    "context": {
+      "phase": "discover",
+      "architectureLens": "ports-and-adapters",
+      "selfDev": false,
+      "uiFrozen": false,
+      "urlPath": "/",
+      "targetExcerpt": "Environment Reality & External Constraints Comment section Skill packaging: Must live as a self-contained Agent Skill under skills/software-atelier/ in the my-skills repository, following repo conventions (SKILL.md entrypoint, explicit MIT attribution for adapted third-party guides). Harness independence: Must work across different agent harnesses (OMP, Claude Desktop, Claude Code, future MCP or t",
+      "viewport": {
+        "width": 1672,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T19:25:03.127Z",
+    "updatedAt": "2026-12-19T19:25:24.323Z",
+    "signalId": "sig-38badd14",
+    "resolutionNote": "Removed decision-shaped constraints and v1 scoping choices from 01-problem-brief (keeping only the problem statement, affected roles, and current baseline reality) and moved packaging, harness-agnostic receiver, local-first storage, and v1 non-goals into 02-hypotheses-and-measures under Solution Direction, Constraints & Scope (v1).",
+    "resolvedAt": "2026-12-19T19:25:24.323Z"
+  },
+  {
+    "id": "cmt-ccc8af13",
+    "phase": "discover",
+    "target": {
+      "kind": "ui-element",
+      "id": "[data-atelier-component=\"app-shell\"] > div > main",
+      "label": "Software Atelier — v1 Product Build1. DiscoverDi",
+      "selector": "[data-atelier-component=\"app-shell\"] > div > main"
+    },
+    "author": "human",
+    "body": "The colors in this page are weird and the page is not very readable",
+    "status": "resolved",
+    "context": {
+      "phase": "discover",
+      "architectureLens": "ports-and-adapters",
+      "selfDev": true,
+      "uiFrozen": true,
+      "urlPath": "/",
+      "targetExcerpt": "Software Atelier — v1 Product Build1. DiscoverDiscovery Input & SourcesPhase OverviewDiscovery InputWrite notes, paste links, or drop images",
+      "viewport": {
+        "width": 1672,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T19:29:51.631Z",
+    "updatedAt": "2026-12-19T19:31:16.474Z",
+    "signalId": "sig-d5191cbe",
+    "resolutionNote": "Replaced all remaining hardcoded light-mode Tailwind color classes (text-slate-900/700/600, bg-white, bg-slate-100, rounded-*) across Discovery Input & Sources, Living Decisions, Living Glossary, Post-Build Report, QuestionCard, DiagramCanvas, and SelfDevInspector with Atelier's light-dark() semantic tokens for full dark/light contrast and sharp-corner consistency.",
+    "resolvedAt": "2026-12-19T19:31:16.474Z"
+  },
+  {
+    "id": "cmt-a40bd1ed",
+    "phase": "discover",
+    "target": {
+      "kind": "ui-element",
+      "id": "[data-atelier-component=\"question-card\"]",
+      "label": "question-card",
+      "selector": "[data-atelier-component=\"question-card\"]"
+    },
+    "author": "human",
+    "body": "So I don't know where the problem is coming from but this is written in a very crammed way and it's very heard to read and markdown rendering is off too. So maybe this should be written cleaner and easier for reader",
+    "status": "resolved",
+    "context": {
+      "phase": "discover",
+      "architectureLens": "ports-and-adapters",
+      "selfDev": true,
+      "uiFrozen": true,
+      "urlPath": "/",
+      "targetExcerpt": "Proving the Quantifiable Measures in 02-hypotheses-and-measuresEasy to reverseopenIn 02-hypotheses-and-measures, two metrics currently have ",
+      "viewport": {
+        "width": 1672,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T19:37:45.617Z",
+    "updatedAt": "2026-12-19T19:38:18.148Z",
+    "signalId": "sig-19341a86",
+    "resolutionNote": "Upgraded QuestionCard in App.tsx to render prompts and option descriptions through MarkdownViewer (full GFM bold/italic/code/lists), switched options from a cramped 2-column grid to spacious full-width stacked cards with generous padding and header divider, and cleaned up q-disc-measures-proof into scannable Markdown.",
+    "resolvedAt": "2026-12-19T19:38:18.148Z"
+  },
+  {
+    "id": "cmt-2354209e",
+    "phase": "discover",
+    "target": {
+      "kind": "ui-element",
+      "id": "[data-atelier-component=\"page-card\"] > div:nth-of-type(1)",
+      "label": "template: Problem Brief (problem-brief)custompha",
+      "selector": "[data-atelier-component=\"page-card\"] > div:nth-of-type(1)"
+    },
+    "author": "human",
+    "body": "This part is very cluttered and makes the user confused",
+    "status": "resolved",
+    "context": {
+      "phase": "discover",
+      "architectureLens": "ports-and-adapters",
+      "selfDev": true,
+      "uiFrozen": true,
+      "urlPath": "/",
+      "targetExcerpt": "template: Problem Brief (problem-brief)customphase: discoverstatus: seedstatus: draftstatus: reviewstatus: approvedstatus: staleProblem Brie",
+      "viewport": {
+        "width": 1672,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T19:44:36.861Z",
+    "updatedAt": "2026-12-19T19:56:10.942Z",
+    "signalId": "sig-904ecb17",
+    "resolutionNote": "Simplified DocumentCard header in src/infrastructure/web/client/components/DocumentCard.tsx (removed noisy template/custom/phase/status badge strip and folded authoring guidance into a collapsible row).",
+    "resolvedAt": "2026-12-19T19:56:10.942Z"
+  },
+  {
+    "id": "cmt-62bd7e11",
+    "phase": "discover",
+    "target": {
+      "kind": "text-selection",
+      "id": "sel-mxuuex1b",
+      "label": "\"Solve the linear-chat planning bottleneck by shi…\" (Chosen Solution Bet)",
+      "selector": "#page-02-hypotheses-and-measures",
+      "textSelection": {
+        "quote": "Solve the linear-chat planning bottleneck by shipping Software Atelier as a self-contained Bun/TypeScript Agent Skill combining a Playbook-driven Initiative workspace with a receiver-agnostic signal loop",
+        "suffix": ":",
+        "containerComponent": "markdown-viewer",
+        "heading": "Chosen Solution Bet",
+        "pageSlug": "02-hypotheses-and-measures"
+      }
+    },
+    "author": "human",
+    "body": "but/ts is less important so mention that in a section for stack. Playbook driven and receiver agnoistic signal loop are very important. Explain them one by one.\n\nAnd explain why they exist and how they are useful",
+    "status": "resolved",
+    "context": {
+      "phase": "discover",
+      "architectureLens": "ports-and-adapters",
+      "selfDev": false,
+      "uiFrozen": false,
+      "urlPath": "/",
+      "targetExcerpt": "Solve the linear-chat planning bottleneck by shipping Software Atelier as a self-contained Bun/TypeScript Agent Skill combining a Playbook-driven Initiative workspace with a receiver-agnostic signal loop",
+      "viewport": {
+        "width": 2310,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T20:01:36.968Z",
+    "updatedAt": "2026-12-19T20:02:23.804Z",
+    "signalId": "sig-87733004",
+    "resolutionNote": "Rewrote 02-hypotheses-and-measures to explain Playbook-driven Initiative Workspace and Receiver-Agnostic Signal Loop one by one (what/why/how useful) and moved Bun/TS stack details into a dedicated Tech Stack & Implementation Architecture section.",
+    "resolvedAt": "2026-12-19T20:02:23.804Z"
+  },
+  {
+    "id": "cmt-1298ea13",
+    "phase": "discover",
+    "target": {
+      "kind": "ui-element",
+      "id": "[data-atelier-component=\"page-card\"] > div:nth-of-type(2)",
+      "label": "On this pageChosen Solution Bet1. Playbook-Drive",
+      "selector": "[data-atelier-component=\"page-card\"] > div:nth-of-type(2)"
+    },
+    "author": "human",
+    "body": "I think the indents are not shown correctly for the markdown viewer",
+    "status": "resolved",
+    "context": {
+      "phase": "discover",
+      "architectureLens": "ports-and-adapters",
+      "selfDev": true,
+      "uiFrozen": true,
+      "urlPath": "/",
+      "targetExcerpt": "On this pageChosen Solution Bet1. Playbook-Driven Initiative Workspace2. Receiver-Agnostic Signal LoopSolution Direction, Constraints & Scop",
+      "viewport": {
+        "width": 2310,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T20:03:52.256Z",
+    "updatedAt": "2026-12-19T20:04:54.098Z",
+    "signalId": "sig-5096fa76",
+    "resolutionNote": "Fixed hierarchical indentation in the in-page Table of Contents (vertical tree with indented ### subheadings + guide line), indented nested ### subsection blocks in DocumentCard with left border guides and ## dividers, and added distinct nested list marker styles (disc -> circle -> square) in MarkdownViewer.",
+    "resolvedAt": "2026-12-19T20:04:54.098Z"
+  },
+  {
+    "id": "cmt-7efd209c",
+    "phase": "discover",
+    "target": {
+      "kind": "text-selection",
+      "id": "sel-mxuut7ix",
+      "label": "\"Look & feel: Flat, sharp-corner design (border-r…\" (Tech Stack & Implementation Architecture)",
+      "selector": "#page-02-hypotheses-and-measures",
+      "textSelection": {
+        "quote": "Look & feel: Flat, sharp-corner design (border-radius: 0, zero drop shadows) with light-dark() semantic tokens and System / Light / Dark themes.",
+        "containerComponent": "markdown-viewer",
+        "heading": "Tech Stack & Implementation Architecture",
+        "pageSlug": "02-hypotheses-and-measures"
+      }
+    },
+    "author": "human",
+    "body": "Let's make this self contained and not mention that other project",
+    "status": "resolved",
+    "context": {
+      "phase": "discover",
+      "architectureLens": "ports-and-adapters",
+      "selfDev": false,
+      "uiFrozen": false,
+      "urlPath": "/",
+      "targetExcerpt": "Look & feel: Flat, sharp-corner design (border-radius: 0, zero drop shadows) with light-dark() semantic tokens and System / Light / Dark themes.",
+      "viewport": {
+        "width": 1672,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T20:12:43.747Z",
+    "updatedAt": "2026-12-19T20:12:57.174Z",
+    "signalId": "sig-bc7bd0a0",
+    "resolutionNote": "Removed external project reference from 02-hypotheses-and-measures Look & feel bullet so the specification is self-contained.",
+    "resolvedAt": "2026-12-19T20:12:57.174Z"
+  },
+  {
+    "id": "cmt-93eaa833",
+    "phase": "discover",
+    "target": {
+      "kind": "text-selection",
+      "id": "sel-mxuuwg6g",
+      "label": "\"Quantifiable Measures Comment section Metric Bas…\" (Quantifiable Measures)",
+      "selector": "#page-02-hypotheses-and-measures",
+      "textSelection": {
+        "quote": "Quantifiable Measures Comment section Metric Baseline (Chat + plan.md) Target (Atelier v1) Timeframe Decision rework from hidden assumptions Frequent mid-build reversals Zero untracked stale one-way doors before Plan handoff Per initiative Human review focus (comment share) Unmeasured / ad-hoc diff comments ≥ 70% of human comments target Discuss, Model & Plan artifacts (derived from comments.json)",
+        "containerComponent": "page-card",
+        "heading": "Quantifiable Measures",
+        "pageSlug": "02-hypotheses-and-measures"
+      }
+    },
+    "author": "human",
+    "body": "I think these measure need way more explanation on what the user does in the base line and why it's bad and how atelier is fixing it and how we can have a proxy/metric to measure it",
+    "status": "resolved",
+    "context": {
+      "phase": "discover",
+      "architectureLens": "ports-and-adapters",
+      "selfDev": false,
+      "uiFrozen": false,
+      "urlPath": "/",
+      "targetExcerpt": "Quantifiable Measures Comment section Metric Baseline (Chat + plan.md) Target (Atelier v1) Timeframe Decision rework from hidden assumptions Frequent mid-build reversals Zero untracked stale one-way doors before Plan handoff Per initiative Human review focus (comment share) Unmeasured / ad-hoc diff comments ≥ 70% of human comments target Discuss, Model & Plan artifacts (derived from comments.json)",
+      "viewport": {
+        "width": 1672,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T20:15:14.925Z",
+    "updatedAt": "2026-12-19T20:15:37.641Z",
+    "signalId": "sig-7b771514",
+    "resolutionNote": "Expanded Quantifiable Measures in 02-hypotheses-and-measures with a comparison summary table plus detailed per-measure explanations of baseline user behavior & failure mode, how Atelier fixes it, and the exact deterministic proxy metric.",
+    "resolvedAt": "2026-12-19T20:15:37.641Z"
+  },
+  {
+    "id": "cmt-1575760a",
+    "phase": "discover",
+    "target": {
+      "kind": "text-selection",
+      "id": "sel-mxuv269w",
+      "label": "\"draw a frozen-UI rectangle (⌘⇧A)\" (Feedback Loop Friction (Signal Pickup Latency))",
+      "selector": "#page-02-hypotheses-and-measures",
+      "textSelection": {
+        "quote": "draw a frozen-UI rectangle (⌘⇧A)",
+        "prefix": "How Atelier fixes it: Highlight text,",
+        "suffix": ", or click a diagram node to emit a stru",
+        "containerComponent": "markdown-viewer",
+        "heading": "Feedback Loop Friction (Signal Pickup Latency)",
+        "pageSlug": "02-hypotheses-and-measures"
+      }
+    },
+    "author": "human",
+    "body": "frozen ui is a solution to another problem we created with atelier.\n\nso to solve the problem of targeting something with text, we introduced comments on selections and arbitrary areas. because selecting text and is not always the best way and that can become hard to do when the ui is interactive, we freeze the UI when selection is happening to prevent that",
+    "status": "resolved",
+    "context": {
+      "phase": "discover",
+      "architectureLens": "ports-and-adapters",
+      "selfDev": false,
+      "uiFrozen": false,
+      "urlPath": "/",
+      "targetExcerpt": "draw a frozen-UI rectangle (⌘⇧A)",
+      "viewport": {
+        "width": 1672,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T20:19:42.024Z",
+    "updatedAt": "2026-12-19T20:19:56.966Z",
+    "signalId": "sig-fa195407",
+    "resolutionNote": "Clarified in 02-hypotheses-and-measures that area selection handles non-text targets and UI freeze exists specifically to keep interactive elements (menus, popovers, controls) stable while selecting.",
+    "resolvedAt": "2026-12-19T20:19:56.966Z"
+  },
+  {
+    "id": "cmt-d91c85a7",
+    "phase": "discover",
+    "target": {
+      "kind": "text-selection",
+      "id": "sel-mxuv3ps4",
+      "label": "\"Atelier encodes boundary rules as executable fit…\" (Architectural boundary drift)",
+      "selector": "#page-02-hypotheses-and-measures",
+      "textSelection": {
+        "quote": "Atelier encodes boundary rules as executable fitness tests in src/atelier.test.ts and requires them in every Executable Plan instead of leaving them as prose. We measure this via automated import-boundary assertions in bun test scanning src/model/** and src/application/**. Target: 0 violations on every run.",
+        "containerComponent": "markdown-viewer",
+        "heading": "Architectural boundary drift",
+        "pageSlug": "02-hypotheses-and-measures"
+      }
+    },
+    "author": "human",
+    "body": "I don't think we should make the solution/executable plan dependent on atelier but having architecture/boundary test is a good idea and we should do it",
+    "status": "resolved",
+    "context": {
+      "phase": "discover",
+      "architectureLens": "ports-and-adapters",
+      "selfDev": false,
+      "uiFrozen": false,
+      "urlPath": "/",
+      "targetExcerpt": "Atelier encodes boundary rules as executable fitness tests in src/atelier.test.ts and requires them in every Executable Plan instead of leaving them as prose. We measure this via automated import-boundary assertions in bun test scanning src/model/** and src/application/**. Target: 0 violations on every run.",
+      "viewport": {
+        "width": 1672,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T20:20:53.959Z",
+    "updatedAt": "2026-12-19T20:21:09.693Z",
+    "signalId": "sig-702413bd",
+    "resolutionNote": "Clarified in 02-hypotheses-and-measures that architecture/boundary tests are repo-native and the built solution / Executable Plan never depends on Atelier.",
+    "resolvedAt": "2026-12-19T20:21:09.693Z"
+  },
+  {
+    "id": "cmt-508c2931",
+    "phase": "discover",
+    "target": {
+      "kind": "section",
+      "id": "02-hypotheses-and-measures#1. Playbook-driven initiative workspace",
+      "label": "Chosen Solution, Hypotheses & Measures → 1. Playbook-driven initiative workspace"
+    },
+    "author": "human",
+    "body": "these vertical lines on the left are kinda making it hard to read. let's make sure everything is written in a cozy and simple way",
+    "status": "resolved",
+    "context": {
+      "phase": "discover",
+      "architectureLens": "ports-and-adapters",
+      "selfDev": false,
+      "urlPath": "/",
+      "viewport": {
+        "width": 1672,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T20:22:05.010Z",
+    "updatedAt": "2026-12-19T20:22:28.416Z",
+    "signalId": "sig-228309d6",
+    "resolutionNote": "Removed the vertical left border lines and extra indentation on ### subsection blocks in DocumentCard so document prose reads cleanly and simply, while keeping hierarchical indentation in the On This Page TOC.",
+    "resolvedAt": "2026-12-19T20:22:28.416Z"
+  },
+  {
+    "id": "cmt-25cf816d",
+    "phase": "discover",
+    "target": {
+      "kind": "ui-element",
+      "id": "div#02-hypotheses-and-measures-h-6 > div:nth-of-type(1)",
+      "label": "Hidden-assumption rework\nComment section",
+      "selector": "div#02-hypotheses-and-measures-h-6 > div:nth-of-type(1)"
+    },
+    "author": "human",
+    "body": "The indentations here are not matching other levels and are likely wrong",
+    "status": "resolved",
+    "context": {
+      "phase": "discover",
+      "architectureLens": "ports-and-adapters",
+      "selfDev": true,
+      "uiFrozen": true,
+      "urlPath": "/",
+      "targetExcerpt": "Hidden-assumption rework Comment section",
+      "viewport": {
+        "width": 1672,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T20:23:04.405Z",
+    "updatedAt": "2026-12-19T20:23:32.837Z",
+    "signalId": "sig-84c599a8",
+    "resolutionNote": "Fixed MarkdownViewer inline mode so numbered headings like '1. Hidden-assumption rework' are no longer parsed by react-markdown as indented <ol> lists.",
+    "resolvedAt": "2026-12-19T20:23:32.837Z"
+  },
+  {
+    "id": "cmt-30d83aea",
+    "phase": "discover",
+    "target": {
+      "kind": "screen-region",
+      "id": "region-mxuv8hm3",
+      "label": "Area over diagram:L_INIT_PH_0, diagram:L_PB_PC_0 +3",
+      "selector": "[data-id=\"L_INIT_PH_0\"]",
+      "region": {
+        "x": 309,
+        "y": 781,
+        "width": 971,
+        "height": 277,
+        "matchedComponents": [
+          "diagram:L_INIT_PH_0",
+          "diagram:L_PB_PC_0",
+          "diagram:L_PB_PH_0",
+          "diagram:L_PB_DT_0",
+          "diagram:L_PB_CC_0"
+        ],
+        "textExcerpt": "defines · compiled via · guides & scopes · Diagram100%#md-m-_r_0_-1797711826423{font-family:\"trebuchet ms\",verdana,arial,sans-serif;f"
+      }
+    },
+    "author": "human",
+    "body": "Make multiple diagrams for different parts of the model to make it easier to understand",
+    "status": "resolved",
+    "context": {
+      "phase": "discover",
+      "architectureLens": "ports-and-adapters",
+      "selfDev": false,
+      "uiFrozen": true,
+      "urlPath": "/",
+      "targetExcerpt": "defines · compiled via · guides & scopes · Diagram100%#md-m-_r_0_-1797711826423{font-family:\"trebuchet ms\",verdana,arial,sans-serif;f",
+      "viewport": {
+        "width": 1672,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T20:24:36.657Z",
+    "updatedAt": "2026-12-19T20:24:57.654Z",
+    "signalId": "sig-30d1325b",
+    "resolutionNote": "Split the single Playbook-driven Initiative Workspace diagram in 02-hypotheses-and-measures into three focused diagrams: Workspace Hierarchy, Playbook Definition, and Plan Compilation.",
+    "resolvedAt": "2026-12-19T20:24:57.654Z"
+  },
+  {
+    "id": "cmt-f24b4c66",
+    "phase": "discover",
+    "target": {
+      "kind": "text-selection",
+      "id": "sel-mxuvbcsl",
+      "label": "\"editorial Architecture & Flat Sharp-Corner Desig…\"",
+      "selector": "[data-atelier-component=\"discovery-sources\"]",
+      "textSelection": {
+        "quote": "Hexagonal Architecture & Flat Sharp-Corner Design System NOTE Reference repo hexagonal Bun/TypeScript reference architecture: hexagonal layers (infrastructure -> application -> model), Bun + TypeScript + Tailwind v4 + Biome/dprint, flat sharp-corner UI (border-radius: 0, no drop shadows) with light-dark() semantic tokens and system/light/dark theme switcher.",
+        "containerComponent": "discovery-sources"
+      }
+    },
+    "author": "human",
+    "body": "I don't want external org stuff to be in this repo because this will be public so make sure the history and such and even prompts and what end up in this my-skills repo has no link/connection to external org",
+    "status": "resolved",
+    "context": {
+      "phase": "discover",
+      "architectureLens": "ports-and-adapters",
+      "selfDev": false,
+      "uiFrozen": false,
+      "urlPath": "/",
+      "targetExcerpt": "Hexagonal Architecture & Flat Sharp-Corner Design System NOTE Reference repo hexagonal Bun/TypeScript reference architecture: hexagonal layers (infrastructure -> application -> model), Bun + TypeScript + Tailwind v4 + Biome/dprint, flat sharp-corner UI (border-radius: 0, no drop shadows) with light-dark() semantic tokens and system/light/dark theme switcher.",
+      "viewport": {
+        "width": 1672,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T20:26:50.376Z",
+    "updatedAt": "2026-12-19T20:27:22.452Z",
+    "signalId": "sig-dbb467a8",
+    "resolutionNote": "Removed all external repo references from DESIGN.md, styles.css, DEC-006, 03-decisions-and-tradeoffs, and local .atelier workspace history.",
+    "resolvedAt": "2026-12-19T20:27:22.452Z"
+  },
+  {
+    "id": "cmt-88a7dca4",
+    "phase": "model",
+    "target": {
+      "kind": "page",
+      "id": "model",
+      "label": "3. Model & Design"
+    },
+    "author": "human",
+    "body": "I think here we should show the data types with some pseudocode or something like typescript and have links to those pages.\n\nso when showing the domain model, each model should have its own page with explanation and schema, invariants, and snippets to make it easy to edit",
+    "status": "resolved",
+    "context": {
+      "phase": "model",
+      "architectureLens": "ports-and-adapters",
+      "selfDev": false,
+      "urlPath": "/",
+      "viewport": {
+        "width": 1672,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T20:31:03.987Z",
+    "updatedAt": "2026-12-19T20:32:15.998Z",
+    "signalId": "sig-8b34a54e",
+    "resolutionNote": "Added internal page:<slug> links, added the built-in domain-entity template and updated domain-model & hypotheses-measures templates, created 5 dedicated per-model pages (04a–04e) with TypeScript schemas/invariants/snippets, and turned 04-domain-model-and-invariants into a linked index.",
+    "resolvedAt": "2026-12-19T20:32:15.998Z"
+  },
+  {
+    "id": "cmt-dad16323",
+    "phase": "model",
+    "target": {
+      "kind": "ui-element",
+      "id": "[data-atelier-component=\"markdown-viewer\"] > pre",
+      "label": "type Workspace = { activeInitiativeId: string; i",
+      "selector": "[data-atelier-component=\"markdown-viewer\"] > pre"
+    },
+    "author": "human",
+    "body": "Make sure we have proper syntax highlighting",
+    "status": "resolved",
+    "context": {
+      "phase": "model",
+      "architectureLens": "ports-and-adapters",
+      "selfDev": true,
+      "uiFrozen": true,
+      "urlPath": "/",
+      "targetExcerpt": "type Workspace = { activeInitiativeId: string; initiatives: Initiative[] }; type Initiative = { config: WorkspaceConfig; pages: PageDocument",
+      "viewport": {
+        "width": 1672,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T20:33:16.537Z",
+    "updatedAt": "2026-12-19T20:34:06.913Z",
+    "signalId": "sig-21ddbe82",
+    "resolutionNote": "Added rehype-highlight syntax highlighting to MarkdownViewer with light-dark() semantic hljs token colors in styles.css.",
+    "resolvedAt": "2026-12-19T20:34:06.913Z"
+  },
+  {
+    "id": "cmt-48916720",
+    "phase": "model",
+    "target": {
+      "kind": "ui-element",
+      "id": "[data-atelier-component=\"diagram-card\"] > div:nth-of-type(2)",
+      "label": "Reusable Playbook Definition (.atelier/playbooks",
+      "selector": "[data-atelier-component=\"diagram-card\"] > div:nth-of-type(2)"
+    },
+    "author": "human",
+    "body": "This diagram:\n1. doesn't show visually well\n2. is not matching the color theme\n3. has arrows that are cut off and not showing the thing properly\n\nfix these",
+    "status": "resolved",
+    "context": {
+      "phase": "model",
+      "architectureLens": "ports-and-adapters",
+      "selfDev": true,
+      "uiFrozen": true,
+      "urlPath": "/",
+      "targetExcerpt": "Reusable Playbook Definition (.atelier/playbooks & templates)Initiative Instance (.atelier/initiatives/<id>)instantiatesshapesowns 0..Nannot",
+      "viewport": {
+        "width": 1672,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T20:46:52.604Z",
+    "updatedAt": "2026-12-19T20:47:50.904Z",
+    "signalId": "sig-c0a13e38",
+    "resolutionNote": "Overhauled DiagramCanvas: replaced hardcoded light-mode colors with light-dark() CSS theme tokens, switched edges to ray-box border intersection drawn above nodes so arrowheads land cleanly at box edges instead of being buried under boxes, added crisp edge label badges, removed rounded corners, and enabled full-width responsive scaling + dark-mode Mermaid.",
+    "resolvedAt": "2026-12-19T20:47:50.904Z"
+  },
+  {
+    "id": "cmt-2d21d2fb",
+    "phase": "model",
+    "target": {
+      "kind": "ui-element",
+      "id": "[data-atelier-component=\"markdown-viewer\"] > div > table > tbody > tr:nth-of-type(3) > td:nth-of-type(3)",
+      "label": "Model: DocumentTemplate & PageDocument",
+      "selector": "[data-atelier-component=\"markdown-viewer\"] > div > table > tbody > tr:nth-of-type(3) > td:nth-of-type(3)"
+    },
+    "author": "human",
+    "body": "This one looks odd and seems to have a centered text layout",
+    "status": "resolved",
+    "context": {
+      "phase": "model",
+      "architectureLens": "ports-and-adapters",
+      "selfDev": true,
+      "uiFrozen": true,
+      "urlPath": "/",
+      "targetExcerpt": "Model: DocumentTemplate & PageDocument",
+      "viewport": {
+        "width": 1672,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T20:49:07.217Z",
+    "updatedAt": "2026-12-19T20:49:43.092Z",
+    "signalId": "sig-5a2598ca",
+    "resolutionNote": "Added text-left to internal page:<slug> link buttons in MarkdownViewer so multi-line links in table cells align flush-left instead of using the browser's centered button default.",
+    "resolvedAt": "2026-12-19T20:49:43.092Z"
+  },
+  {
+    "id": "cmt-a7a95e76",
+    "phase": "model",
+    "target": {
+      "kind": "text-selection",
+      "id": "sel-mxuw83ln",
+      "label": "\"export type ArchitectureLens = \"none\" | \"ports-a…\" (Schema)",
+      "selector": "#page-04b-model-initiative",
+      "textSelection": {
+        "quote": "export type ArchitectureLens = \"none\" | \"ports-and-adapters\";",
+        "prefix": "discuss\" | \"model\" | \"plan\" | \"report\";",
+        "suffix": "export interface WorkspaceConfig { read",
+        "containerComponent": "markdown-viewer",
+        "heading": "Schema",
+        "pageSlug": "04b-model-initiative"
+      }
+    },
+    "author": "human",
+    "body": "Btw what is this architecture lens? I didn't understand what this is and how to use it",
+    "status": "resolved",
+    "context": {
+      "phase": "model",
+      "architectureLens": "ports-and-adapters",
+      "selfDev": false,
+      "uiFrozen": false,
+      "urlPath": "/",
+      "targetExcerpt": "export type ArchitectureLens = \"none\" | \"ports-and-adapters\";",
+      "viewport": {
+        "width": 1672,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T20:52:18.111Z",
+    "updatedAt": "2026-12-19T20:52:44.334Z",
+    "signalId": "sig-ef557b69",
+    "resolutionNote": "Documented what architectureLens is, why it is opt-in, and how toggling it passes the Ports & Adapters review lens into every agent signal on 04b-model-initiative.",
+    "resolvedAt": "2026-12-19T20:52:44.334Z"
+  },
+  {
+    "id": "cmt-83563eff",
+    "phase": "report",
+    "target": {
+      "kind": "ui-element",
+      "id": "[data-atelier-component=\"inline-mermaid\"]",
+      "label": "inline-mermaid",
+      "selector": "[data-atelier-component=\"inline-mermaid\"]"
+    },
+    "author": "human",
+    "body": "This diagram is awkwardly huge and hard to see. Also the zoom controls don't work",
+    "status": "resolved",
+    "context": {
+      "phase": "report",
+      "selfDev": true,
+      "uiFrozen": false,
+      "urlPath": "/",
+      "targetExcerpt": "Diagram60%#md-m-_r_g_-1797715966606{font-family:\"trebuchet ms\",verdana,arial,sans-serif;font-size:16px;fill:#ccc;}@keyframes edge-animation-",
+      "viewport": {
+        "width": 1672,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T21:33:45.067Z",
+    "updatedAt": "2026-12-19T21:37:32.769Z",
+    "signalId": "sig-44d2a978",
+    "resolutionNote": "Dismissed by user in UI",
+    "resolvedAt": "2026-12-19T21:37:32.769Z"
+  },
+  {
+    "id": "cmt-2c593fdf",
+    "phase": "report",
+    "target": {
+      "kind": "text-selection",
+      "id": "sel-mxuxtfke",
+      "label": "\"Schema only\" (4. Recommended Decision Summary)",
+      "selector": "#page-07c-core-vs-playbook-review",
+      "textSelection": {
+        "quote": "Schema only",
+        "containerComponent": "markdown-viewer",
+        "heading": "4. Recommended Decision Summary",
+        "pageSlug": "07c-core-vs-playbook-review"
+      }
+    },
+    "author": "human",
+    "body": "What does this mean",
+    "status": "resolved",
+    "context": {
+      "phase": "report",
+      "selfDev": false,
+      "uiFrozen": false,
+      "urlPath": "/",
+      "targetExcerpt": "Schema only",
+      "viewport": {
+        "width": 1672,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T21:36:53.028Z",
+    "updatedAt": "2026-12-19T21:37:12.900Z",
+    "signalId": "sig-6c5896a6",
+    "resolutionNote": "Clarified 'Schema only' in 07c-core-vs-playbook-review: core keeps only the DocumentTemplate/Playbook TypeScript interfaces and generic engine, while the concrete 16 Hyperagentic templates and default playbook data move to src/playbooks/hyperagentic/.",
+    "resolvedAt": "2026-12-19T21:37:12.900Z"
+  },
+  {
+    "id": "cmt-530f88af",
+    "phase": "report",
+    "target": {
+      "kind": "section",
+      "id": "07c-core-vs-playbook-review#4. Recommended Decision Summary",
+      "label": "Review: Core Domain vs. Playbooks & Templates → 4. Recommended Decision Summary"
+    },
+    "author": "human",
+    "body": "I agree with these, let's update docs to reflect these",
+    "status": "resolved",
+    "context": {
+      "phase": "report",
+      "selfDev": false,
+      "urlPath": "/",
+      "viewport": {
+        "width": 1672,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T21:38:17.134Z",
+    "updatedAt": "2026-12-19T21:39:04.798Z",
+    "signalId": "sig-07246ba7",
+    "resolutionNote": "Recorded DEC-012 (Core Domain vs. Playbook Boundary), updated 04a-model-playbook and 05a-layer-model to reflect the agreed split, approved 07c-core-vs-playbook-review, and reconciled drift to 0.",
+    "resolvedAt": "2026-12-19T21:39:04.798Z"
+  },
+  {
+    "id": "cmt-5b00b268",
+    "phase": "plan",
+    "target": {
+      "kind": "ui-element",
+      "id": "div#plan-invariants",
+      "label": "Domain Invariantssrc/model/ never imports from s",
+      "selector": "div#plan-invariants"
+    },
+    "author": "human",
+    "body": "This is really hard to read and understand btw",
+    "status": "resolved",
+    "context": {
+      "phase": "plan",
+      "selfDev": true,
+      "uiFrozen": true,
+      "urlPath": "/",
+      "targetExcerpt": "Domain Invariantssrc/model/ never imports from src/application/ or src/infrastructure/; src/application/ never imports from src/infrastructu",
+      "viewport": {
+        "width": 1672,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T21:49:08.402Z",
+    "updatedAt": "2026-12-19T21:52:49.914Z",
+    "signalId": "sig-c8af4624",
+    "resolutionNote": "Redesigned Domain Invariants and Verification Checks in PlanExecutionPanel.tsx into full-width, numbered, breathable rows with 13.5px body text and clear dividers.",
+    "resolvedAt": "2026-12-19T21:52:49.914Z"
+  },
+  {
+    "id": "cmt-0871bccc",
+    "phase": "plan",
+    "target": {
+      "kind": "ui-element",
+      "id": "[data-atelier-component=\"phase-outline\"] > div:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(5) > div:nth-of-type(2) > div:nth-of-type(2) > div",
+      "label": "Plan Todos & Spec6/6",
+      "selector": "[data-atelier-component=\"phase-outline\"] > div:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(5) > div:nth-of-type(2) > div:nth-of-type(2) > div"
+    },
+    "author": "human",
+    "body": "I think we decided not to show sub sections on documents as items. This is an odd one out. If there are more cases like this we should fix those too",
+    "status": "resolved",
+    "context": {
+      "phase": "plan",
+      "selfDev": true,
+      "uiFrozen": true,
+      "urlPath": "/",
+      "targetExcerpt": "Plan Todos & Spec6/6",
+      "viewport": {
+        "width": 1672,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T21:57:59.567Z",
+    "updatedAt": "2026-12-19T21:58:31.295Z",
+    "signalId": "sig-e6ef121f",
+    "resolutionNote": "Removed duplicate 'Plan Todos & Spec' and 'Post-Build Report' sidebar items from PhaseOutline.tsx — both now live cleanly inside their respective documents (Executable Plan and Build Report & Machinery).",
+    "resolvedAt": "2026-12-19T21:58:31.295Z"
+  },
+  {
+    "id": "cmt-66691a5e",
+    "phase": "model",
+    "target": {
+      "kind": "screen-region",
+      "id": "region-mxv0rs1e",
+      "label": "Area over diagram:edge-svc-model, diagram:edge-future-port +3",
+      "selector": "[data-id=\"edge-svc-model\"]",
+      "region": {
+        "x": 690,
+        "y": 553,
+        "width": 288,
+        "height": 127,
+        "matchedComponents": [
+          "diagram:edge-svc-model",
+          "diagram:edge-future-port",
+          "diagram:node-playbooks",
+          "diagram:node-model",
+          "diagram:edge-cmt-api"
+        ],
+        "textExcerpt": "enforces · implements ports · Built-in Playbookssrc/playbooks/hyperagentic/ (DEC-012) · Pure Domain ModelPlaybook, Initiative, Staleness"
+      }
+    },
+    "author": "human",
+    "body": "Two boxes are overlapping here",
+    "status": "resolved",
+    "context": {
+      "phase": "model",
+      "selfDev": false,
+      "uiFrozen": true,
+      "urlPath": "/",
+      "targetExcerpt": "enforces · implements ports · Built-in Playbookssrc/playbooks/hyperagentic/ (DEC-012) · Pure Domain ModelPlaybook, Initiative, Staleness",
+      "viewport": {
+        "width": 1672,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T22:59:34.716Z",
+    "updatedAt": "2026-12-19T23:00:07.425Z",
+    "signalId": "sig-c1f0309d",
+    "resolutionNote": "Fixed overlapping Built-in Playbooks box in diag-context by moving it to its own non-overlapping slot (x=715, y=452) and wiring edge-playbooks-app to node-service.",
+    "resolvedAt": "2026-12-19T23:00:07.425Z"
+  },
+  {
+    "id": "cmt-09a163bf",
+    "phase": "model",
+    "target": {
+      "kind": "diagram-node",
+      "id": "diag-context:node-playbooks",
+      "label": "Software Atelier — Hexagonal Architecture & Signal Loop → Built-in Playbooks"
+    },
+    "author": "human",
+    "body": "why this decision in referenced here?",
+    "status": "resolved",
+    "context": {
+      "phase": "model",
+      "selfDev": false,
+      "urlPath": "/",
+      "viewport": {
+        "width": 1672,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T23:00:52.370Z",
+    "updatedAt": "2026-12-19T23:01:04.772Z",
+    "signalId": "sig-0f7f02d7",
+    "resolutionNote": "Removed the redundant (DEC-012) reference from node-playbooks in diag-context so its subtitle matches the other architecture nodes ('Hyperagentic Playbook & Templates').",
+    "resolvedAt": "2026-12-19T23:01:04.772Z"
+  },
+  {
+    "id": "cmt-156928f2",
+    "phase": "model",
+    "target": {
+      "kind": "text-selection",
+      "id": "sel-mxv0ukio",
+      "label": "\"(07b-hypothesis-dashboard)\"",
+      "selector": "[data-atelier-component=\"app-shell\"]",
+      "textSelection": {
+        "quote": "(07b-hypothesis-dashboard)",
+        "prefix": "Dedicated template page",
+        "suffix": "tracking an initiative's own hypothesis",
+        "containerComponent": "app-shell"
+      }
+    },
+    "author": "human",
+    "body": "This does not make much sense",
+    "status": "resolved",
+    "context": {
+      "phase": "model",
+      "selfDev": false,
+      "uiFrozen": false,
+      "urlPath": "/",
+      "targetExcerpt": "(07b-hypothesis-dashboard)",
+      "viewport": {
+        "width": 1672,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T23:01:44.935Z",
+    "updatedAt": "2026-12-19T23:02:42.720Z",
+    "signalId": "sig-928af470",
+    "resolutionNote": "Rewrote glossary entries to be completely self-contained (removed internal page slug 07b-hypothesis-dashboard, DEC-008, and implementation filenames) and updated references/domain-modeling.md with the self-contained glossary rule.",
+    "resolvedAt": "2026-12-19T23:02:42.720Z"
+  },
+  {
+    "id": "cmt-63d0153b",
+    "phase": "model",
+    "target": {
+      "kind": "text-selection",
+      "id": "sel-mxv0uy3d",
+      "label": "\"DEC-008\"",
+      "selector": "[data-atelier-component=\"app-shell\"]",
+      "textSelection": {
+        "quote": "DEC-008",
+        "suffix": "storage boundary keeping ephemeral runt",
+        "containerComponent": "app-shell"
+      }
+    },
+    "author": "human",
+    "body": "so this glossary thing should be self contained",
+    "status": "resolved",
+    "context": {
+      "phase": "model",
+      "selfDev": false,
+      "uiFrozen": false,
+      "urlPath": "/",
+      "targetExcerpt": "DEC-008",
+      "viewport": {
+        "width": 1672,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T23:02:02.525Z",
+    "updatedAt": "2026-12-19T23:02:42.720Z",
+    "signalId": "sig-928af470",
+    "resolutionNote": "Rewrote glossary entries to be completely self-contained (removed internal page slug 07b-hypothesis-dashboard, DEC-008, and implementation filenames) and updated references/domain-modeling.md with the self-contained glossary rule.",
+    "resolvedAt": "2026-12-19T23:02:42.720Z"
+  },
+  {
+    "id": "cmt-5f193866",
+    "phase": "model",
+    "target": {
+      "kind": "page",
+      "id": "model",
+      "label": "3. Model & Design"
+    },
+    "author": "human",
+    "body": "In general keep the glossary self-contained",
+    "status": "resolved",
+    "context": {
+      "phase": "model",
+      "selfDev": false,
+      "urlPath": "/",
+      "viewport": {
+        "width": 1672,
+        "height": 1741
+      }
+    },
+    "createdAt": "2026-12-19T23:02:22.975Z",
+    "updatedAt": "2026-12-19T23:02:42.720Z",
+    "signalId": "sig-928af470",
+    "resolutionNote": "Rewrote glossary entries to be completely self-contained (removed internal page slug 07b-hypothesis-dashboard, DEC-008, and implementation filenames) and updated references/domain-modeling.md with the self-contained glossary rule.",
+    "resolvedAt": "2026-12-19T23:02:42.720Z"
+  }
+]

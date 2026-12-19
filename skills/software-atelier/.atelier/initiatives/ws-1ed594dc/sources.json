@@ -1,0 +1,40 @@
+[
+  {
+    "id": "src-932a363e",
+    "title": "DESIGN.md — Product & Architecture Vision",
+    "kind": "note",
+    "content": "Core product vision: replace linear chat / flat plan.md with a self-contained Agent Skill bundling an interactive HTML docbook, background signaling CLI, Playbook templates, living decisions with dependency staleness, and vendored domain-modeling + grilling guides.",
+    "addedAt": "2026-12-19T18:56:06.529Z"
+  },
+  {
+    "id": "src-bac6a064",
+    "title": "Nick Tune — Moving to HTML-based collaboration with agents",
+    "kind": "link",
+    "content": "Inspiration for interactive HTML collaboration with inline component-level comments and async signal loop.",
+    "url": "https://nick-tune.me/blog/2026-11-21-moving-to-html-based-collaboration-with-agents/",
+    "addedAt": "2026-12-19T18:56:06.572Z"
+  },
+  {
+    "id": "src-e2236f69",
+    "title": "Hyperagentic Development Principles",
+    "kind": "link",
+    "content": "Constraints before instructions, checks before inspection, reversal-cost decision triage (cheap defaults vs hard one-way doors), domain model & invariants as highest-leverage human review surface, and fixing the machinery when builds drift.",
+    "url": "https://hyperagentic.org/",
+    "addedAt": "2026-12-19T18:56:06.614Z"
+  },
+  {
+    "id": "src-60555cf8",
+    "title": "Hexagonal Architecture & Flat Sharp-Corner Design System",
+    "kind": "note",
+    "content": "Reference repo hexagonal Bun/TypeScript reference architecture: hexagonal layers (infrastructure -> application -> model), Bun + TypeScript + Tailwind v4 + Biome/dprint, flat sharp-corner UI (border-radius: 0, no drop shadows) with light-dark() semantic tokens and system/light/dark theme switcher.",
+    "addedAt": "2026-12-19T18:56:06.655Z"
+  },
+  {
+    "id": "src-dced553d",
+    "title": "Matt Pocock Skills (MIT) — domain-modeling, grilling, grill-with-docs",
+    "kind": "link",
+    "content": "Adapted into references/ with MIT attribution: design-tree frontier grilling, ubiquitous language glossaries per bounded context, and sparing ADRs for hard-to-reverse choices.",
+    "url": "https://github.com/mattpocock/skills",
+    "addedAt": "2026-12-19T18:56:06.718Z"
+  }
+]

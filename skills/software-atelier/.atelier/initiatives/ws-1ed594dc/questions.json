@@ -1,0 +1,204 @@
+[
+  {
+    "id": "q-disc-git-split",
+    "phase": "discover",
+    "title": "Git-committed vs. Ephemeral State in .atelier/",
+    "prompt": "02-hypotheses-and-measures says `.atelier/` is gitignored by default with opt-in to commit. If a team commits an initiative to git, `signals.json` and `inbox.json` will churn on every comment/ack. How should v1 partition shareable knowledge vs. local runtime queues?",
+    "kind": "single-choice",
+    "reversalCost": "hard",
+    "options": [
+      {
+        "id": "split-runtime",
+        "label": "Split shareable knowledge from local runtime state",
+        "description": "Keep docs/decisions/glossary/diagrams/plan/playbooks committable and isolate `signals.json` + `inbox.json` under `.atelier/.local/` (always gitignored).",
+        "recommended": true
+      },
+      {
+        "id": "single-dir",
+        "label": "Keep everything flat under .atelier/ (all-or-nothing)",
+        "description": "Simpler filesystem adapter; teams that commit `.atelier/` accept signal/inbox churn or add manual `.gitignore` rules."
+      },
+      {
+        "id": "never-commit",
+        "label": "Treat .atelier/ as strictly local-only; export Markdown/Plan to docs/",
+        "description": "Never commit `.atelier/` directly; add an explicit `atelier export` step for repo-committed plans and ADRs."
+      }
+    ],
+    "status": "answered",
+    "createdAt": "2026-12-19T19:32:47.662Z",
+    "answer": {
+      "selectedOptionIds": [
+        "split-runtime"
+      ],
+      "freeText": "",
+      "answeredAt": "2026-12-19T19:34:15.472Z"
+    }
+  },
+  {
+    "id": "q-disc-measures-proof",
+    "phase": "discover",
+    "title": "Proving the Quantifiable Measures in 02-hypotheses-and-measures",
+    "prompt": "Two targets in `02-hypotheses-and-measures` currently have no measurement mechanism:\n\n1. **Review focus (`≥ 80%` on Domain Model, Invariants, Decisions & Plan Checks)** — nothing tracks where a human spends minutes.\n2. **Signal latency (`< 5s` signal delivery)** — signal timestamps exist in `.atelier/`, so we *can* compute it, or leave it unmeasured.\n\nHow should we handle uninstrumented metrics?",
+    "kind": "single-choice",
+    "reversalCost": "cheap",
+    "options": [
+      {
+        "id": "deterministic-only-plus-timing",
+        "label": "Option A — Compute proxy metrics from `.atelier/` state",
+        "description": "Derive real numbers automatically from workspace JSON (e.g. *12 of 16 human comments targeted Model/Decisions/Plan* and *median `createdAt → acknowledgedAt` = 1.2s*). No stopwatch or external analytics.",
+        "recommended": true
+      },
+      {
+        "id": "keep-qualitative",
+        "label": "Option B — Keep subjective targets as North-Star goals",
+        "description": "Keep *≥ 80% review focus* as a manual Yes/No reflection in **5. Report & Iterate**. Zero extra instrumentation code."
+      },
+      {
+        "id": "strict-automated-only",
+        "label": "Option C — Strict automated checks only",
+        "description": "Drop human-behavior metrics completely; only keep 100% deterministic assertions (e.g. `0` stale one-way-door decisions at Plan handoff, `0` hexagonal import violations in `bun test`)."
+      }
+    ],
+    "status": "answered",
+    "createdAt": "2026-12-19T19:38:16.282Z",
+    "answer": {
+      "selectedOptionIds": [
+        "deterministic-only-plus-timing"
+      ],
+      "freeText": "",
+      "answeredAt": "2026-12-19T19:39:14.848Z"
+    }
+  },
+  {
+    "id": "q-disc-repo-grounding",
+    "phase": "discover",
+    "title": "Grounding Current Reality in Existing Codebases",
+    "prompt": "Problem Brief separates `Current Reality & Evidence` from solution choices. When starting an initiative in a non-trivial existing repo, how should Atelier ground that section?",
+    "kind": "single-choice",
+    "reversalCost": "hard",
+    "options": [
+      {
+        "id": "agent-grounded-citations",
+        "label": "Structured codebase-evidence workflow with file:line citations",
+        "description": "Add a quick-action on Problem Brief (`Ground in Repo`) that signals the agent to inspect relevant files and attach verified `path:line` evidence snippets.",
+        "recommended": true
+      },
+      {
+        "id": "human-driven-sources",
+        "label": "Keep Discovery purely human-driven via Discovery Input & Sources",
+        "description": "Humans paste links/notes/screenshots and the agent synthesizes on demand without a dedicated repo-grounding action."
+      }
+    ],
+    "status": "answered",
+    "createdAt": "2026-12-19T19:32:47.764Z",
+    "answer": {
+      "selectedOptionIds": [
+        "agent-grounded-citations"
+      ],
+      "freeText": "",
+      "answeredAt": "2026-12-19T19:39:48.673Z"
+    }
+  },
+  {
+    "id": "q-disc-comment-anchoring",
+    "phase": "discover",
+    "title": "Open Text-Selection Comments When Document Text Changes",
+    "prompt": "Global text-selection comments now highlight quoted excerpts inline (`mark.at-comment-mark`). If a document is edited while an open/queued comment still references an older quote, what behavior do you want?",
+    "kind": "single-choice",
+    "reversalCost": "cheap",
+    "options": [
+      {
+        "id": "fuzzy-then-orphan-badge",
+        "label": "Exact match → prefix/suffix fallback → explicit 'Unanchored' badge in sidebar",
+        "description": "Preserve the original quote and context in the sidebar with an `Unanchored` indicator if the text was rewritten, so no feedback is silently lost.",
+        "recommended": true
+      },
+      {
+        "id": "auto-resolve-on-edit",
+        "label": "Auto-mark stale/resolved when the quoted text disappears",
+        "description": "Assumes the edit addressed the comment; keeps the active list clean at the risk of hiding unresolved feedback."
+      }
+    ],
+    "status": "answered",
+    "createdAt": "2026-12-19T19:32:47.804Z",
+    "answer": {
+      "selectedOptionIds": [
+        "fuzzy-then-orphan-badge"
+      ],
+      "freeText": "",
+      "answeredAt": "2026-12-19T19:40:16.067Z"
+    }
+  },
+  {
+    "id": "q-gap-report-v1",
+    "phase": "report",
+    "title": "Which Implementation vs. Initiative Gap Report items should I apply?",
+    "prompt": "Check every update you want applied to bring the v1 initiative documents, glossary, ADRs, diagrams, and reports 100% in sync with the live `src/` implementation (see `07d-implementation-gap-report`).",
+    "kind": "multi-choice",
+    "reversalCost": "cheap",
+    "options": [
+      {
+        "id": "gap-1",
+        "label": "1. Code Layout & Architecture (05-* pages: src/playbooks/ + .atelier/.local/)",
+        "recommended": true
+      },
+      {
+        "id": "gap-2",
+        "label": "2. C4 Containers & Components (04-c4-c2/c3: Drift, Impact, Plan Todos, Playbooks)",
+        "recommended": true
+      },
+      {
+        "id": "gap-3",
+        "label": "3. Domain Model & Entity Pages (04-* pages: PlanStep, execute-plan, Drift, Impact)",
+        "recommended": true
+      },
+      {
+        "id": "gap-4",
+        "label": "4. Glossary (+4 terms: Artifact Drift, Atelier Impact, Hypothesis Dashboard, .local/)",
+        "recommended": true
+      },
+      {
+        "id": "gap-5",
+        "label": "5. ADRs (add 05d-adr-004-core-vs-playbook for DEC-012)",
+        "recommended": true
+      },
+      {
+        "id": "gap-6",
+        "label": "6. Executable Plan (06-executable-plan + plan.json: new CLI/API + UI guardrails)",
+        "recommended": true
+      },
+      {
+        "id": "gap-7",
+        "label": "7. Build Report (report.json + 07-build-report: 17/17 tests, 112 assertions)",
+        "recommended": true
+      },
+      {
+        "id": "gap-8",
+        "label": "8. Atelier Impact & Hypothesis Dashboard (refresh m-boundary to 17/17 tests)",
+        "recommended": true
+      },
+      {
+        "id": "gap-9",
+        "label": "9. Diagrams (update diag-context with src/playbooks/)",
+        "recommended": true
+      }
+    ],
+    "status": "answered",
+    "createdAt": "2026-12-19T22:46:08.602Z",
+    "answer": {
+      "selectedOptionIds": [
+        "gap-1",
+        "gap-2",
+        "gap-3",
+        "gap-4",
+        "gap-5",
+        "gap-6",
+        "gap-7",
+        "gap-8",
+        "gap-9"
+      ],
+      "freeText": "",
+      "answeredAt": "2026-12-19T22:46:42.494Z"
+    }
+  }
+]

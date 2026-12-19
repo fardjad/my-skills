@@ -1,0 +1,137 @@
+{
+  "title": "Software Atelier v1 — Compiled Executable Plan",
+  "intent": "Deliver Software Atelier inside skills/software-atelier/ as a self-contained Bun/TypeScript Agent Skill with a Playbook-driven multi-initiative collaborative workspace, hierarchical C4/DDD/Architecture/ADR templates, deterministic cross-phase dependency & drift tracking, declarative JSON-to-SVG + Mermaid diagrams, resilient context-carrying comment queues (text-selection, frozen-area ⌘⇧A, diagram-node), and a receiver-agnostic signal loop supporting Self-Dev HMR.",
+  "constraints": [
+    "Hexagonal inward-only dependencies: src/infrastructure/ -> src/application/ -> src/model/ with zero framework or I/O imports in src/model/ and zero infrastructure imports in src/application/.",
+    "Core domain remains architecture-style-agnostic: optional architectural styles (e.g., Ports & Adapters) live as opt-in DocumentTemplates, never hardcoded on WorkspaceConfig or CommentContext.",
+    "Agents read and mutate workspace state exclusively via `atelier` CLI subcommands (`upsert-page`, `upsert-decision`, `upsert-glossary`, `upsert-diagram`, `upsert-question`, `save-plan`, `submit-report`, `drift`, `reconcile`, `ack`) so persistence adapters remain swappable.",
+    "Bun runtime, bundler, dev server, and `bun test` throughout with strict TypeScript (`exactOptionalPropertyTypes: true`), React, Tailwind CSS v4, Zod, Biome, and dprint.",
+    "Flat sharp-corner editorial design (`border-radius: 0`, zero drop shadows, 1px hairline borders, CSS `light-dark()` semantic tokens with System/Light/Dark toggle).",
+    "Split shareable planning artifacts under `.atelier/initiatives/<id>/` from ephemeral runtime queues (`signals.json`, `inbox.json`) under `.atelier/.local/` (gitignored).",
+    "Non-goals for v1: cloud/multi-user auth, database server hosting, and CI/CD orchestration. Keep MIT attribution in THIRD_PARTY_LICENSES.md for adapted domain-modeling and grilling guides.",
+    "DEC-012 Core vs. Playbook boundary: src/model/ owns only universal entities and generic Playbook/DocumentTemplate interfaces & evaluators; concrete built-in Playbook data (phase definitions, required/high-leverage phase tags, phase-flow dependency rules, and the 16 Hyperagentic templates) lives in src/playbooks/hyperagentic/."
+  ],
+  "invariants": [
+    "src/model/ never imports from src/application/ or src/infrastructure/; src/application/ never imports from src/infrastructure/.",
+    "discover and plan phases are always enabled on every Initiative (normalizeEnabledPhases).",
+    "Editing a Decision verdict transitively marks all downstream dependents via dependsOn as `stale` (propagateDecisionStaleness).",
+    "Cross-phase dependency graph (buildArtifactDependencyGraph) is cycle-safe; editing any upstream artifact deterministically flags transitive downstream artifacts as drifted until updated or reconciled.",
+    "Flushing `workspace` comments never consumes `self-dev` comments and vice versa (signalTarget isolation).",
+    "Acknowledging a signal via `atelier ack` atomically resolves every linked comment with resolutionNote and timestamp.",
+    "Text-selection comments anchor by exact quote first, prefix/suffix context fallback second, and preserve an explicit Unanchored badge + original excerpt if the text is rewritten.",
+    "Initiatives are completely isolated on disk under `.atelier/initiatives/<id>/` with automatic one-time legacy single-initiative migration.",
+    "Core domain (src/model/) never hardcodes Playbook-specific phase IDs or phase-flow dependency rules; custom Playbooks can define their own phases and dependency flows."
+  ],
+  "steps": [
+    {
+      "id": "step-1",
+      "title": "Pure Domain Model, Templates, Playbook & Dependency Graph (src/model/)",
+      "description": "Implement pure entities and invariants in workspace.ts, decisions.ts (transitive staleness), diagrams.ts, signals.ts, templates.ts (hierarchical C4, DDD, Code Layout, ADRs, opt-in Ports & Adapters), playbook.ts (live completion criteria + plan compiler), and dependencies.ts (deterministic 3-layer DAG, 64-bit content hashing, and drift evaluation).",
+      "status": "done",
+      "completedAt": "2026-12-19T21:46:06.164Z",
+      "note": "Implemented and verified via bun test"
+    },
+    {
+      "id": "step-2",
+      "title": "Application Service & Outbound Ports (src/application/)",
+      "description": "Define WorkspaceRepository and EventBus ports and implement AtelierService covering multi-initiative lifecycle, Playbooks & custom templates, isolated workspace/self-dev comment queues, signal emission/ack, automatic dependency baseline recording on every mutation, and phase-ordered drift reconciliation.",
+      "status": "done",
+      "completedAt": "2026-12-19T21:46:06.215Z",
+      "note": "Implemented and verified via bun test"
+    },
+    {
+      "id": "step-3",
+      "title": "Filesystem Persistence Adapter & CLI Boundary (src/infrastructure/persistence/, src/cli.ts)",
+      "description": "Implement FilesystemWorkspaceRepository storing Markdown+YAML-frontmatter pages (including parentSlug & dependsOn), YAML custom playbooks/templates, JSON ledgers, and dependencies.json per initiative under .atelier/initiatives/<id>/, plus full CLI subcommands (serve, listen, ack, snapshot, drift, reconcile, upsert-*, save-plan, submit-report).",
+      "status": "done",
+      "completedAt": "2026-12-19T21:46:06.260Z",
+      "note": "Implemented and verified via bun test"
+    },
+    {
+      "id": "step-4",
+      "title": "Hono HTTP+SSE Server & Interactive React Client (src/infrastructure/web/)",
+      "description": "Build Hono API + SSE server with Self-Dev HMR, Workspace Initiatives hierarchical sidebar (with stale drift badges & search), Initiative/Phase Front Pages with Drift Panel, template-driven DocumentCard (inline [[diagram:id]] embeds, page:<slug> links, syntax highlighting, Upstream Changed banner), DiagramCanvas (theme-aware JSON-to-SVG + Mermaid with ray-box edge routing), TextSelectionCommenter, frozen-UI RegionCommentOverlay (⌘⇧A), and SelfDevInspector.",
+      "status": "done",
+      "completedAt": "2026-12-19T21:46:06.308Z",
+      "note": "Implemented and verified via bun test"
+    },
+    {
+      "id": "step-5",
+      "title": "Skill Packaging, Adapted References & Executable Fitness Checks",
+      "description": "Bundle SKILL.md (including unslop prose discipline and mandatory drift check before ack), THIRD_PARTY_LICENSES.md, references/ (grilling, domain-modeling, architecture-lens, plan-report-contract, unslop), and deterministic invariant/API/drift/hexagonal-boundary tests in src/atelier.test.ts.",
+      "status": "done",
+      "completedAt": "2026-12-19T21:46:06.371Z",
+      "note": "Implemented and verified via bun test"
+    },
+    {
+      "id": "step-6",
+      "title": "DEC-012 Core vs. Playbook Split (src/playbooks/hyperagentic/)",
+      "description": "Generalize PhaseId to string in src/model/workspace.ts, move requiredPhases, high-leverage phase tags, and phase-flow dependency rules onto Playbook, and extract DEFAULT_HYPERAGENTIC_PLAYBOOK + its 16 built-in templates into src/playbooks/hyperagentic/.",
+      "status": "done",
+      "completedAt": "2026-12-19T21:49:46.906Z",
+      "note": "Extracted DEFAULT_HYPERAGENTIC_PLAYBOOK & 16 built-in templates into src/playbooks/hyperagentic/, added DEC-012 Playbook metadata & boundary fitness test"
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-typecheck",
+      "kind": "invariant",
+      "description": "Strict TypeScript compilation (strict + exactOptionalPropertyTypes, 0 errors)",
+      "command": "bun run typecheck"
+    },
+    {
+      "id": "chk-client-build",
+      "kind": "acceptance",
+      "description": "Bundle React client (.tmp/client.js) and compile Tailwind CSS v4 tokens (.tmp/styles.css)",
+      "command": "bun run build:client"
+    },
+    {
+      "id": "chk-suite-and-fitness",
+      "kind": "fitness-function",
+      "description": "Verify decision staleness, signal/comment queue isolation, multi-initiative isolation, text-selection & region capture, cross-phase dependency drift & reconciliation, and hexagonal import boundaries",
+      "command": "bun test"
+    },
+    {
+      "id": "chk-drift-zero",
+      "kind": "invariant",
+      "description": "Confirm 0 unreconciled cross-phase artifacts in the active initiative",
+      "command": "bun run src/cli.ts drift"
+    }
+  ],
+  "measures": [
+    {
+      "id": "m-rework",
+      "metric": "Hidden-assumption rework (stale or proposed hard Decisions at Plan handoff)",
+      "target": "0 stale or unapproved hard decisions",
+      "timeframe": "Every initiative at Plan handoff",
+      "dataSource": ".atelier/initiatives/<id>/decisions.json (reversalCost === 'hard')",
+      "extractionTool": "bun run src/cli.ts snapshot (inspect decisions[])"
+    },
+    {
+      "id": "m-leverage",
+      "metric": "Human review leverage (share of human comments in Discuss, Model, and Plan phases)",
+      "target": ">= 70% of human comments anchored on Discuss, Model, or Plan",
+      "timeframe": "Per initiative",
+      "dataSource": ".atelier/initiatives/<id>/comments.json (author === 'human', !selfDev)",
+      "extractionTool": "bun run src/cli.ts impact-report (inspect telemetry.commentsByPhase)"
+    },
+    {
+      "id": "m-latency",
+      "metric": "Feedback loop pickup latency (median acknowledgedAt - createdAt on workspace signals)",
+      "target": "Median < 5.0 s across completed workspace signals",
+      "timeframe": "Continuous in v1",
+      "dataSource": ".atelier/signals.json (signalTarget === 'workspace')",
+      "extractionTool": "bun run src/cli.ts impact-report (inspect telemetry.medianPickupMs)"
+    },
+    {
+      "id": "m-boundary",
+      "metric": "Architectural boundary drift (forbidden imports in src/model/ or src/application/)",
+      "target": "0 violations on every `bun test` run",
+      "timeframe": "Every commit / test run",
+      "dataSource": "Repo source imports in src/model/** and src/application/**",
+      "extractionTool": "bun test (hexagonal architecture fitness function)"
+    }
+  ],
+  "reportInstruction": "After all verification checks pass, submit a structured post-build report via `bun run src/cli.ts submit-report --json <report.json>` capturing status, builtItems, exact checkResults, deviations/blockers, and durable machineryImprovements (tests, invariants, templates, or glossary updates) rather than one-off patches.",
+  "updatedAt": "2026-12-19T21:49:46.906Z"
+}

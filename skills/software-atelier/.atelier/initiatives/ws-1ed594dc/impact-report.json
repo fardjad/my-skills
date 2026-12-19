@@ -1,0 +1,20 @@
+{
+  "summary": "Live audit verified: undefined/7 one-way doors settled (undefined stale), 100% upstream critique share, 0 drifted artifacts across 44 tracked, and 17/17 passing tests (112 assertions, 0 boundary violations).",
+  "recordedMeasures": [
+    {
+      "id": "m-boundary",
+      "metric": "Architectural boundary drift (forbidden imports in src/model/ or src/application/)",
+      "target": "0 violations on every `bun test` run",
+      "timeframe": "Every commit / test run",
+      "dataSource": "Repo source imports in src/model/** and src/application/**",
+      "extractionTool": "bun test (hexagonal + DEC-012 architecture fitness function)",
+      "observed": "0 forbidden imports across src/model/ and src/application/ (17/17 tests, 112 assertions)",
+      "status": "met",
+      "numericValue": 0,
+      "numericTarget": 0,
+      "unit": "violations",
+      "evidence": "Verified live via `bun test` (17 pass, 0 fail, 112 assertions)"
+    }
+  ],
+  "updatedAt": "2026-12-19T23:03:49.228Z"
+}
